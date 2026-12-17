@@ -77,6 +77,14 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <a href="https://blog.orque.co" className="inline-flex min-h-[52px] items-center rounded-full bg-primary px-7 text-base font-bold text-white transition-colors hover:bg-primary-600">{t.blog}</a>
             <a href={CONTACT} className="inline-flex min-h-[52px] items-center rounded-full border-[1.5px] border-primary px-7 text-base font-bold text-primary-600 transition-colors hover:bg-primary-50">{t.contact}</a>
           </div>
+          <div className="mt-10 flex max-w-[68ch] items-start gap-4 border-t border-gray-200 pt-8 sm:items-center sm:gap-6">
+            <Image src="/photos/etienne-portrait.png" alt={t.partner.alt} width={500} height={500} sizes="112px" className="w-20 shrink-0 sm:w-28" />
+            <div>
+              <h3 className="text-xl font-extrabold leading-snug text-black">{t.partner.title}</h3>
+              <p className="text-base font-bold text-primary-600">{t.partner.role}</p>
+              <p className="mt-1.5 text-[15px] font-medium leading-relaxed text-gray-600 sm:text-base">{t.partner.text}</p>
+            </div>
+          </div>
         </div>
       </section>
 

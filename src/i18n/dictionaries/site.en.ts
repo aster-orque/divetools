@@ -241,6 +241,12 @@ const site = {
     ],
     blog: 'Read the blog',
     contact: 'Write to me',
+    partner: {
+      title: 'By my side, Étienne',
+      role: 'Professional dive instructor, DEJEPS',
+      text: 'The DEJEPS is a French state diploma for teaching diving professionally. Training divers and keeping them safe is the job.',
+      alt: 'Portrait of Étienne, professional dive instructor',
+    },
     methodSub: 'The method',
     methodTitle: 'How a tool goes live',
     method: [

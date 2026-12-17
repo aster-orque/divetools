@@ -242,6 +242,12 @@ const site = {
     ],
     blog: 'Lire le blog',
     contact: 'M’écrire',
+    partner: {
+      title: 'À mes côtés, Étienne',
+      role: 'Moniteur de plongée professionnel, DEJEPS',
+      text: 'Le DEJEPS est un diplôme d’État pour enseigner la plongée en professionnel. Former des plongeurs et veiller à leur sécurité, c’est le métier d’Étienne.',
+      alt: 'Portrait d’Étienne, moniteur de plongée professionnel',
+    },
     methodSub: 'La méthode',
     methodTitle: 'Comment un outil arrive en ligne',
     method: [
