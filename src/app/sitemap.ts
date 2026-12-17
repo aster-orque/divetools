@@ -269,6 +269,114 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     {
+      url: `${BASE_URL}/fr/planif`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/planif`,
+          en: `${BASE_URL}/en/planif`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/fr/trimix-pp`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/trimix-pp`,
+          en: `${BASE_URL}/en/trimix-pp`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/fr/trimix-stick`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/trimix-stick`,
+          en: `${BASE_URL}/en/trimix-stick`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/fr/trimix-stick-double`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/trimix-stick-double`,
+          en: `${BASE_URL}/en/trimix-stick-double`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/fr/trimix-masse`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/trimix-masse`,
+          en: `${BASE_URL}/en/trimix-masse`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/fr/scr-fio2`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/scr-fio2`,
+          en: `${BASE_URL}/en/scr-fio2`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/fr/scr-metabolique`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/scr-metabolique`,
+          en: `${BASE_URL}/en/scr-metabolique`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/fr/buse-sonique`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/buse-sonique`,
+          en: `${BASE_URL}/en/buse-sonique`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/fr/bailout`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/bailout`,
+          en: `${BASE_URL}/en/bailout`,
+        },
+      },
+    },
+    {
       url: `${BASE_URL}/en`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
@@ -529,6 +637,114 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           fr: `${BASE_URL}/fr/compresseur`,
           en: `${BASE_URL}/en/compresseur`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/planif`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/planif`,
+          en: `${BASE_URL}/en/planif`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/trimix-pp`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/trimix-pp`,
+          en: `${BASE_URL}/en/trimix-pp`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/trimix-stick`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/trimix-stick`,
+          en: `${BASE_URL}/en/trimix-stick`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/trimix-stick-double`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/trimix-stick-double`,
+          en: `${BASE_URL}/en/trimix-stick-double`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/trimix-masse`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/trimix-masse`,
+          en: `${BASE_URL}/en/trimix-masse`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/scr-fio2`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/scr-fio2`,
+          en: `${BASE_URL}/en/scr-fio2`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/scr-metabolique`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/scr-metabolique`,
+          en: `${BASE_URL}/en/scr-metabolique`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/buse-sonique`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/buse-sonique`,
+          en: `${BASE_URL}/en/buse-sonique`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/bailout`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/bailout`,
+          en: `${BASE_URL}/en/bailout`,
         },
       },
     },

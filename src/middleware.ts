@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { DEFAULT_LOCALE, isValidLocale } from './i18n/config'
 
-const KNOWN_PAGES = ['nitrox', 'convertisseur', 'consommation', 'decompression', 'flottabilite', 'volumes', 'devis', 'gas-blender', 'etiquette-nitrox', 'saturation-azote', 'mod', 'ppo2', 'ead', 'best-mix', 'lestage', 'cns', 'cns-intervalle', 'cns-reduction', 'otu', 'plongee-altitude', 'end', 'trimix-composition', 'courants', 'bilan-thermique', 'compresseur']
+const KNOWN_PAGES = ['nitrox', 'convertisseur', 'consommation', 'decompression', 'flottabilite', 'volumes', 'devis', 'gas-blender', 'etiquette-nitrox', 'saturation-azote', 'mod', 'ppo2', 'ead', 'best-mix', 'lestage', 'cns', 'cns-intervalle', 'cns-reduction', 'otu', 'plongee-altitude', 'end', 'trimix-composition', 'courants', 'bilan-thermique', 'compresseur', 'planif', 'trimix-pp', 'trimix-stick', 'trimix-stick-double', 'trimix-masse', 'scr-fio2', 'scr-metabolique', 'buse-sonique', 'bailout']
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl

@@ -143,11 +143,12 @@ export default function EndCalculator({ labels }: { labels: Labels }) {
           </div>
         </Card>
 
-        <Card className="lg:flex-1">
+        <Card className="lg:flex lg:flex-1 lg:flex-col">
           <SectionHead no={3} title={L.s3.title} help={L.s3.help} />
           <Segmented<Mode> ariaLabel={L.s3.title} value={s.mode} onChange={(m) => setS((p) => ({ ...p, mode: m }))}
             options={MODES.map((m) => ({ v: m, label: L.modes[m].seg, sub: L.modes[m].orgs }))} />
           <p className={`mt-2 ${T.small}`}>{L.modes[s.mode].note}</p>
+          <button type="button" className={`${secondaryBtn} mx-auto mt-3 block px-6 lg:mb-auto lg:mt-auto`} onClick={() => { setS(DEFAULT_STATE); say(L.resetDone) }}>{L.reset}</button>
         </Card>
 
         <div>
@@ -261,9 +262,8 @@ export default function EndCalculator({ labels }: { labels: Labels }) {
               </table>
             </div>
           )}
-          <div className="mt-3 grid grid-cols-2 gap-2 lg:mt-auto lg:pt-3">
+          <div className="mt-3 grid lg:mt-auto lg:pt-3">
             <button type="button" className={secondaryBtn} disabled={!valid} onClick={() => copyText(summary(), say, L.copied, L.copyFail)}>{L.copy}</button>
-            <button type="button" className={secondaryBtn} onClick={() => { setS(DEFAULT_STATE); say(L.resetDone) }}>{L.reset}</button>
           </div>
         </Card>
       </div>

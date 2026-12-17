@@ -213,7 +213,7 @@ export default function CompressorCalculator({ labels }: { labels: Labels }) {
             <SectionHead title={L.yrs.title} className="mb-3" />
             <div className="grid gap-1">
               {years.map((c, y) => (
-                <div key={y} className="grid grid-cols-[52px_1fr_84px] items-center gap-2 text-[12.5px]">
+                <div key={y} className="grid grid-cols-[64px_1fr_84px] items-center gap-2 text-[12.5px]">
                   <span className="font-semibold text-gray-500">{y === 0 ? L.yrs.buy : fill(L.yrs.year, { n: y })}</span>
                   <div className="relative h-3 rounded-full bg-gray-100">
                     <i className="absolute left-1/2 top-[-2px] h-4 w-px bg-gray-300" />

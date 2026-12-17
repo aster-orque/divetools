@@ -30,6 +30,15 @@ const SLUGS: Record<string, string> = {
   courants: '/courants',
   'bilan-thermique': '/bilan-thermique',
   compresseur: '/compresseur',
+  'buse-sonique': '/buse-sonique',
+  'scr-fio2': '/scr-fio2',
+  'scr-metabolique': '/scr-metabolique',
+  bailout: '/bailout',
+  planif: '/planif',
+  'trimix-pp': '/trimix-pp',
+  'trimix-stick': '/trimix-stick',
+  'trimix-stick-double': '/trimix-stick-double',
+  'trimix-masse': '/trimix-masse',
   decompression: '/decompression',
   devis: '/devis',
 }
@@ -65,11 +74,20 @@ export default function Navbar({
   const groupLinks = (g: string) => NAV_LINKS.filter((link) => link.live && link.group === g)
   const firstGroupIndex = (g: string) => NAV_LINKS.findIndex((link) => link.live && link.group === g)
 
+  /* Mobile : mêmes groupes, en sections repliables ; une ligne par groupe ou lien direct */
+  const rows = NAV_LINKS.map((_, i) => i).filter((i) => {
+    const link = NAV_LINKS[i]
+    return !link.live || !link.group || i === firstGroupIndex(link.group)
+  })
+  const currentGroup = NAV_LINKS.find((link) => link.live && link.href === pathname)?.group ?? null
+  const [mobileGroup, setMobileGroup] = useState<string | null>(currentGroup)
+
   // Close on route change
   useEffect(() => {
     setOpen(false)
     setGroupOpen(null)
-  }, [pathname])
+    setMobileGroup(currentGroup)
+  }, [pathname, currentGroup])
 
   // Ferme le menu Nitrox au clic à l'extérieur ou sur Échap
   useEffect(() => {
@@ -263,41 +281,71 @@ export default function Navbar({
         <div className="flex h-[calc(100dvh-65px)] flex-col overflow-y-auto px-6 pb-6">
           {/* Links */}
           <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link, i) =>
-              link.live ? (
+            {NAV_LINKS.map((link, i) => {
+              const row = rows.indexOf(i)
+              if (row < 0) return null
+              const reveal = {
+                transitionDelay: open ? `${row * 40}ms` : '0ms',
+                opacity: open ? 1 : 0,
+                transform: open ? 'translateX(0)' : 'translateX(12px)',
+              }
+              if (link.live && link.group) {
+                const g = link.group
+                const items = groupLinks(g)
+                const isOpen = mobileGroup === g
+                return (
+                  <div key={`${g}-mobile`} className="transition-all duration-200" style={reveal}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setMobileGroup(isOpen ? null : g)}
+                      className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-colors duration-200 hover:bg-gray-50 ${
+                        items.some((l) => l.href === pathname) ? 'text-primary' : 'text-gray-700'
+                      }`}
+                    >
+                      {labels.groups[g] ?? labels.nitroxGroup}
+                      <svg aria-hidden className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor">
+                        <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+                      </svg>
+                    </button>
+                    {isOpen && (
+                      <div className="mb-2 ml-4 flex flex-col border-l border-gray-100 pl-2">
+                        {items.map((l) => (
+                          <Link
+                            key={l.href}
+                            href={l.href}
+                            className={`rounded-xl px-3 py-3 text-sm font-medium transition-colors duration-200 ${
+                              pathname === l.href ? 'bg-primary-50 text-primary' : 'text-gray-600 hover:bg-gray-50'
+                            }`}
+                          >
+                            {l.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              }
+              return link.live ? (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={`rounded-xl px-4 py-3 text-[15px] font-medium transition-all duration-200 ${
-                    pathname === link.href
-                      ? 'bg-primary-50 text-primary'
-                      : 'text-gray-700 hover:bg-gray-50'
+                    pathname === link.href ? 'bg-primary-50 text-primary' : 'text-gray-700 hover:bg-gray-50'
                   }`}
-                  style={{
-                    transitionDelay: open ? `${i * 40}ms` : '0ms',
-                    opacity: open ? 1 : 0,
-                    transform: open ? 'translateX(0)' : 'translateX(12px)',
-                  }}
+                  style={reveal}
                 >
                   {link.label}
                 </Link>
               ) : (
-                <span
-                  key={link.href}
-                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-[15px] text-gray-300 transition-all duration-200"
-                  style={{
-                    transitionDelay: open ? `${i * 40}ms` : '0ms',
-                    opacity: open ? 1 : 0,
-                    transform: open ? 'translateX(0)' : 'translateX(12px)',
-                  }}
-                >
+                <span key={link.href} className="flex items-center gap-2 rounded-xl px-4 py-3 text-[15px] text-gray-300 transition-all duration-200" style={reveal}>
                   {link.label}
                   <span className="rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-400">
                     {labels.soonBadge}
                   </span>
                 </span>
               )
-            )}
+            })}
           </div>
 
           {/* Mobile lang switch */}

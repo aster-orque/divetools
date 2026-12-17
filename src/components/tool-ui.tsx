@@ -150,7 +150,7 @@ export function Stepper({ label, sub, unit, display, onBump, onSet, decreaseLabe
   const btn = 'flex h-11 w-11 shrink-0 select-none touch-manipulation items-center justify-center rounded-full border border-gray-200 bg-white text-xl font-medium leading-none text-black shadow-soft transition-all duration-200 ease-out-expo hover:border-primary hover:text-primary active:scale-95 active:border-primary active:bg-primary active:text-white max-[380px]:h-10 max-[380px]:w-10'
   return (
     <div className={`flex min-w-0 items-center justify-between gap-2 rounded-xl border border-transparent bg-gray-50 py-1.5 pl-3 pr-1.5 transition-all duration-200 ease-out-expo ${FOCUS_RING}`}>
-      <span className="min-w-0 text-[14px] font-semibold leading-snug text-gray-700">
+      <span className="min-w-0 text-[14px] font-semibold leading-snug text-gray-700 max-[374px]:text-[12.5px]">
         {label}
         {sub && <small className="block text-xs font-medium text-gray-500">{sub}</small>}
       </span>
@@ -463,7 +463,7 @@ export function TimeField({ label, sub, value, onChange, aria, clearLabel, actio
 }) {
   return (
     <div className={`flex min-w-0 items-center justify-between gap-2 rounded-xl border border-transparent bg-gray-50 py-1.5 pl-3 pr-1.5 ${FOCUS_RING}`}>
-      <span className="min-w-0 text-[14px] font-semibold leading-snug text-gray-700">
+      <span className="min-w-0 text-[14px] font-semibold leading-snug text-gray-700 max-[374px]:text-[12.5px]">
         {label}
         {sub && <small className="block text-xs font-medium text-gray-500">{sub}</small>}
       </span>
@@ -554,7 +554,7 @@ export function HowBlocks({ sections, foot }: { sections: readonly { h: string; 
 export function Toggle({ label, sub, on, onChange, className = '' }: { label: ReactNode; sub?: ReactNode; on: boolean; onChange: (v: boolean) => void; className?: string }) {
   return (
     <label className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl bg-gray-50 px-3 py-2 ${className}`}>
-      <span className="text-[14px] font-semibold leading-snug text-gray-700">
+      <span className="text-[14px] font-semibold leading-snug text-gray-700 max-[374px]:text-[12.5px]">
         {label}
         {sub && <small className="block text-xs font-medium text-gray-500">{sub}</small>}
       </span>
@@ -576,5 +576,69 @@ export function Fold({ title, sub, open, onToggle, children }: { title: ReactNod
       </summary>
       <div className="mt-2.5">{children}</div>
     </details>
+  )
+}
+
+/** Bornes, pas et décimales d'un champ réglable au stepper. */
+export type StepSpec = { min: number; max: number; step: number; dec?: number; minDec?: number }
+
+/**
+ * Props d'un Stepper branché sur une clé numérique de l'état : pas arrondi, saisie libre bornée
+ * (arrondie aux décimales du champ, pas au pas). `fix` ajuste l'état après coup (champs liés).
+ */
+export function makeStepper<S extends object, K extends string & keyof S>(
+  s: S, setS: (f: (p: S) => S) => void, specs: Record<K, StepSpec>, N: Num,
+  labels: { decrease: string; increase: string }, fix: (next: S, k: K) => S = (n) => n,
+) {
+  return (k: K) => {
+    const { min, max, step, dec = 0, minDec = dec } = specs[k]
+    const round = (v: number) => +v.toFixed(dec)
+    const put = (p: S, v: number) => fix({ ...p, [k]: round(v) }, k)
+    return {
+      display: N.r(s[k] as number, minDec, dec),
+      onBump: (dir: -1 | 1) => setS((p) => put(p, stepValue(p[k] as number, dir, step, min, max))),
+      onSet: (v: number) => setS((p) => put(p, clampTo(v, min, max))),
+      decreaseLabel: labels.decrease, increaseLabel: labels.increase,
+    }
+  }
+}
+
+/** Barre résultat fixe en bas sur mobile : un bouton qui descend au résultat. */
+export function MobileBar({ onClick, main, sub, right, tone = 'ok' }: { onClick: () => void; main: ReactNode; sub?: ReactNode; right?: ReactNode; tone?: Lvl }) {
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white/95 px-3 pb-[calc(8px+env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur-xl lg:hidden">
+      <button type="button" onClick={onClick}
+        className={`flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl px-4 py-1.5 text-left text-white ${tone === 'low' ? 'bg-red-600' : tone === 'mid' ? 'bg-amber-600' : 'bg-primary'}`}>
+        <span className="min-w-0">
+          <b className="block truncate text-[17px] font-extrabold leading-tight tabular-nums">{main}</b>
+          {sub && <span className="block truncate text-[12px] font-semibold opacity-90">{sub}</span>}
+        </span>
+        {right && <span className="shrink-0 text-right text-[13px] font-bold tabular-nums">{right}</span>}
+      </button>
+    </div>
+  )
+}
+
+/** Colonnes communes des outils : réglages à gauche, résultats à droite (empilés sur mobile). */
+export const TWO_COLS = 'flex flex-col gap-3 pb-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-stretch lg:gap-x-7 lg:gap-y-3 lg:pb-0'
+export const COL = 'flex min-w-0 flex-col gap-3'
+/** Colonne « transparente » sur mobile : ses cartes s'ordonnent avec `order-*` dans la pile unique. */
+export const COL_OPEN = 'contents lg:flex lg:min-w-0 lg:flex-col lg:gap-3'
+
+/** Boutons Copier et Partager (le partage retombe sur la copie si le navigateur ne le gère pas). */
+export function CopyShare({ text, title, say, labels, className = '' }: {
+  text: () => string; title: string; say: (m: string) => void
+  labels: { copy: string; share: string; copied: string; copyFail: string }; className?: string
+}) {
+  const copy = () => copyText(text(), say, labels.copied, labels.copyFail)
+  const share = async () => {
+    if (navigator.share) { try { await navigator.share({ title, text: text() }) } catch { /* annulé */ } }
+    else copy()
+  }
+  return (
+    <div className={`grid grid-cols-2 gap-2 ${className}`}>
+      <button type="button" className={secondaryBtn} onClick={copy}>{labels.copy}</button>
+      <button type="button" className={secondaryBtn} onClick={share}>{labels.share}</button>
+    </div>
   )
 }

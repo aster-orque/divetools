@@ -168,7 +168,7 @@ export default function ThermalBalanceCalculator({ labels }: { labels: Labels })
           <Toggle className="mt-3" label={L.s2.cover} sub={L.s2.coverSub} on={s.covered} onChange={(v) => set('covered', v)} />
         </Card>
 
-        <Card className="lg:flex-1">
+        <Card className="lg:flex lg:flex-1 lg:flex-col">
           <SectionHead no={3} title={L.s3.title} help={L.s3.help} />
           <SubLabel first>{L.s3.gas}</SubLabel>
           <Segmented<ThermoState['gas']> ariaLabel={L.s3.gas} value={s.gas} onChange={(v) => set('gas', v)}
@@ -194,6 +194,7 @@ export default function ThermalBalanceCalculator({ labels }: { labels: Labels })
             </div>
             <p className={`mt-2 ${T.small}`}>{L.s3.advFoot}</p>
           </Fold>
+          <button type="button" className={`${secondaryBtn} mx-auto mt-3 block px-6 lg:mb-auto lg:mt-auto`} onClick={() => setS(DEFAULT_STATE)}>{L.reset}</button>
         </Card>
         <HowCard title={L.how.title}>
           <HowBlocks sections={L.how.sections} foot={L.how.foot} />

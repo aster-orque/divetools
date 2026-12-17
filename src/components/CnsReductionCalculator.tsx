@@ -74,7 +74,7 @@ export default function CnsReductionCalculator({ labels, locale }: { labels: Lab
   const barsLim = lim >= 1 ? fill(s.nx ? L.bars.lim : L.bars.limNoNext, { lim, nx: s.nx }) : fill(L.bars.limNone, { nx: s.nx })
 
   return (
-    <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start lg:gap-7">
+    <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-stretch lg:gap-7">
       <div className="flex min-w-0 flex-col gap-3">
         <p className="text-[13px] font-medium text-gray-500">
           {L.other.text}{' '}
@@ -107,10 +107,15 @@ export default function CnsReductionCalculator({ labels, locale }: { labels: Lab
           )}
         </Card>
 
-        <Card>
-          <SectionHead title={L.half.title} help={L.half.help} className="mb-3" />
-          <Segmented ariaLabel={L.half.title} value={s.half} onChange={(v) => setS((p) => ({ ...p, half: v }))}
-            options={HALVES.map((h) => ({ v: h, label: `${h} min`, sub: h === 90 ? L.half.std : L.half.safe }))} />
+        <Card className="lg:flex-1">
+          <SectionHead no={3} title={L.next.title} help={L.next.help} />
+          <Stepper label={L.next.nx} sub={L.next.nxSub} unit="%" ariaLabel={L.next.nxAria} {...stp('nx', 5)} />
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 text-sm font-medium tabular-nums text-gray-500" aria-live="polite">
+            <b className="text-[22px] font-extrabold text-black">{pct(r)}</b>{L.next.residual} +
+            <b className="text-[22px] font-extrabold text-black">{pct(s.nx)}</b>{L.next.planned} =
+            <b className={`text-[30px] font-extrabold ${nl === 'ok' ? 'text-black' : TONE_TXT[nl]}`}>{pct(tot)}</b>
+          </p>
+          <Verdict tone={nl} title={nextBox.t}>{nextBox.x}</Verdict>
         </Card>
       </div>
 
@@ -154,18 +159,7 @@ export default function CnsReductionCalculator({ labels, locale }: { labels: Lab
           </div>
         </Card>
 
-        <Card>
-          <SectionHead no={3} title={L.next.title} help={L.next.help} />
-          <Stepper label={L.next.nx} sub={L.next.nxSub} unit="%" ariaLabel={L.next.nxAria} {...stp('nx', 5)} />
-          <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 text-sm font-medium tabular-nums text-gray-500" aria-live="polite">
-            <b className="text-[22px] font-extrabold text-black">{pct(r)}</b>{L.next.residual} +
-            <b className="text-[22px] font-extrabold text-black">{pct(s.nx)}</b>{L.next.planned} =
-            <b className={`text-[30px] font-extrabold ${nl === 'ok' ? 'text-black' : TONE_TXT[nl]}`}>{pct(tot)}</b>
-          </p>
-          <Verdict tone={nl} title={nextBox.t}>{nextBox.x}</Verdict>
-        </Card>
-
-        <Card>
+        <Card className="lg:flex-1">
           <SectionHead title={fill(L.bars.title, { h: hm(H) })} help={fill(L.bars.sub, { h: hm(H) })} className="mb-3" />
           <div className="grid grid-cols-7 items-end gap-1.5">
             {steps.map((x) => {
@@ -186,6 +180,12 @@ export default function CnsReductionCalculator({ labels, locale }: { labels: Lab
             })}
           </div>
           <p className={`mt-2 ${T.small}`}>{barsLim}</p>
+        </Card>
+
+        <Card>
+          <SectionHead title={L.half.title} help={L.half.help} className="mb-3" />
+          <Segmented ariaLabel={L.half.title} value={s.half} onChange={(v) => setS((p) => ({ ...p, half: v }))}
+            options={HALVES.map((h) => ({ v: h, label: `${h} min`, sub: h === 90 ? L.half.std : L.half.safe }))} />
         </Card>
 
         <HowCard title={L.how.title}>
