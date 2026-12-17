@@ -6,16 +6,6 @@ export const ORQUE = 'https://orque.co'
 
 export const asterUrl = (locale: string, path = '') => `https://www.asterdive.com/${locale}${path && `/${path}`}`
 
-/** Destinations mises en avant : mêmes adresses de recherche que l'accueil d'Aster. */
-const place = (location: string, shown: { fr: string; en: string }, where: string) => (l: string) =>
-  asterUrl(l, `experiences?location=${encodeURIComponent(location)}&displayLocation=${encodeURIComponent(l === 'fr' ? shown.fr : shown.en)}&${where}&place_type=country`)
-export const ASTER_PLACES = [
-  { id: 'martinique', href: place('Martinique, Caribbean', { fr: 'Martinique, Antilles', en: 'Martinique, Caribbean' }, 'lat=14.6506&lng=-61.0189&radius=76&bbox=-61.4955%2C14.1617%2C-60.5423%2C15.1395') },
-  { id: 'guadeloupe', href: place('Guadeloupe, Caribbean', { fr: 'Guadeloupe, Antilles', en: 'Guadeloupe, Caribbean' }, 'lat=16.1792&lng=-61.405&radius=100&bbox=-62.078%2C15.5844%2C-60.732%2C16.774') },
-  { id: 'reunion', href: place('Réunion', { fr: 'La Réunion', en: 'Réunion' }, 'lat=-21.1316&lng=55.52705&radius=87&bbox=54.9433%2C-21.6504%2C56.1108%2C-20.6128') },
-  { id: 'mayotte', href: place('Mayotte', { fr: 'Mayotte', en: 'Mayotte' }, 'lat=-12.82615&lng=45.12535&radius=75&bbox=44.6837%2C-13.3333%2C45.567%2C-12.319') },
-] as const
-
 export const PROJECT_LINKS: Record<string, (locale: string) => string> = {
   aster: (l) => asterUrl(l),
   blog: () => 'https://blog.orque.co',

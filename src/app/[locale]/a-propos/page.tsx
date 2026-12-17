@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
-import { Branded } from '@/components/Brand'
 import Team from '@/components/Team'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates, socialMeta } from '@/i18n/config'
-import { CONTACT, SOCIALS } from '@/lib/links'
+import { CONTACT } from '@/lib/links'
 import { toolItems } from '@/lib/tools'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -31,17 +29,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const jsonLd = [
     {
       '@context': 'https://schema.org',
-      '@type': 'ProfilePage',
+      '@type': 'AboutPage',
       url,
       inLanguage: locale,
-      mainEntity: {
-        '@type': 'Person',
-        name: 'Maxime Hiblot',
-        description: t.metaDescription,
-        image: `${BASE_URL}/photos/maxime-portrait.png`,
-        worksFor: { '@type': 'Organization', name: 'Orque', url: 'https://orque.co' },
-        sameAs: SOCIALS.map((s) => s.href),
-      },
+      description: t.metaDescription,
+      publisher: { '@type': 'Organization', name: 'Orque', url: 'https://orque.co' },
     },
     {
       '@context': 'https://schema.org',
@@ -58,41 +50,22 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className={`${wrap} grid items-center gap-10 py-10 lg:grid-cols-2 lg:gap-16 lg:py-16`}>
-        <div>
-          <h1 className="h1-page">{t.title.map((l) => <span key={l} className="block">{l}</span>)}</h1>
-          <p className="mt-5 max-w-[540px] text-lg font-medium leading-relaxed text-gray-600">{t.lead}</p>
-        </div>
-        <div className="relative aspect-[4/5] max-h-[600px] w-full overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-[5/6]">
-          <Image src="/photos/maxime-tortue.jpg" alt={dict.site.hero.photoAlt} fill priority sizes="(max-width: 1024px) 94vw, 580px" className="object-cover object-[50%_56%]" />
-        </div>
-      </section>
-
-      <section className={`${wrap} grid gap-8 pb-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:pb-24`}>
-        <ul className="order-2 grid content-start border-t border-gray-200 min-[430px]:grid-cols-2 min-[430px]:gap-x-8 lg:order-none lg:grid-cols-1">
-          {t.creds.map((c) => <li key={c.title} className="border-b border-gray-200 py-4"><span className="block text-lg font-extrabold leading-snug text-black">{c.title}</span><span className="block text-[15px] font-medium text-gray-600">{c.text}</span></li>)}
-        </ul>
-        <div>
-          <p className={sub}>{t.storySub}</p>
-          <h2 className="h2 mt-1">{t.storyTitle}</h2>
-          {t.story.map((p) => <p key={p} className={`mt-4 max-w-[68ch] ${body}`}><Branded text={p} /></p>)}
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="https://blog.orque.co" className="inline-flex min-h-[52px] items-center rounded-full bg-primary px-7 text-base font-bold text-white transition-colors hover:bg-primary-600">{t.blog}</a>
-            <a href={CONTACT} className="inline-flex min-h-[52px] items-center rounded-full border-[1.5px] border-primary px-7 text-base font-bold text-primary-600 transition-colors hover:bg-primary-50">{t.contact}</a>
+      <section id="equipe" className={`${wrap} scroll-mt-24 py-8 lg:py-12`}>
+        <div className="blue-panel grid gap-10 p-5 py-9 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-14">
+          <div>
+            <h1 className="h1-page lg:!text-[min(4.1vw,56px)]">{t.title.map((l) => <span key={l} className="block">{l}</span>)}</h1>
+            <p className="mt-5 text-base font-medium leading-relaxed text-gray-700 sm:text-lg">{t.lead}</p>
+            <p className="mt-4 text-base font-medium leading-relaxed text-gray-700 sm:text-lg">{t.text}</p>
+            <div className="mt-7"><a href={CONTACT} className="press inline-flex min-h-[52px] items-center rounded-full bg-primary px-7 text-base font-bold text-white hover:bg-primary-600">{t.contact}</a></div>
           </div>
+          <Team t={dict.site.team} />
         </div>
       </section>
 
-      <section id="equipe" className={`${wrap} scroll-mt-24 pb-16 lg:pb-24`}>
-        <p className={sub}>{dict.site.team.sub}</p>
-        <h2 className="h2 mt-1">{dict.site.team.title.map((l) => <span key={l} className="block"><Branded text={l} /></span>)}</h2>
-        <div className="mt-9"><Team t={dict.site.team} /></div>
-      </section>
-
-      <section id="methode" className={`${wrap} scroll-mt-24 pb-16 lg:pb-24`}>
+      <section id="methode" className={`${wrap} scroll-mt-24 py-16 lg:py-24`}>
         <p className={sub}>{t.methodSub}</p>
         <h2 className="h2 mt-1">{t.methodTitle}</h2>
-        <ol className="path-steps mt-9 grid lg:grid-cols-4">
+        <ol className="path-row mt-9 grid lg:grid-cols-4">
           {t.method.map((m, i) => (
             <li key={m.title} className="path-step relative flex gap-4 pb-7 lg:block lg:pb-0 lg:pr-8">
               <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-base font-extrabold text-white">{i + 1}</span>

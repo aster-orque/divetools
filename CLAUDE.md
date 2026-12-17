@@ -34,7 +34,7 @@ src/
     DisclaimerModal.tsx         # avertissement sécurité, à mettre sur chaque page outil
     Navbar.tsx, Footer.tsx, ToolSearch.tsx, ToolIcon.tsx, Brand.tsx
     ToolFrame.tsx               # ToolHeader et ToolOutro, en haut et en bas de chaque page outil
-    home/Explorer.tsx (onglets par famille), home/DepthScrubber.tsx, home/Paths.tsx, home/useTabs.ts, Aster.tsx, Team.tsx
+    home/Explorer.tsx (onglets par famille), home/DepthScrubber.tsx, home/Paths.tsx, home/useTabs.ts, home/AsterMarquee.tsx (expériences lues par src/lib/aster.ts, gardées 12 h), Aster.tsx, Team.tsx (Maxime et Étienne seulement)
 public/
   og-<slug>.png                 # image Open Graph 1200×630 par outil
 ```

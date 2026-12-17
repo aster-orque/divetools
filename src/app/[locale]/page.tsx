@@ -8,6 +8,8 @@ import Paths from '@/components/home/Paths'
 import Explorer from '@/components/home/Explorer'
 import Team from '@/components/Team'
 import { AsterBand } from '@/components/Aster'
+import AsterMarquee from '@/components/home/AsterMarquee'
+import { getAsterExperiences } from '@/lib/aster'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates } from '@/i18n/config'
 import { PROJECT_LINKS, SOCIALS } from '@/lib/links'
@@ -57,6 +59,7 @@ const FACT_ICONS = [
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
+  const experiences = await getAsterExperiences(locale)
   const dict = await getDictionary(locale as Locale)
   const t = dict.site
   const tools = toolItems(dict, locale)
@@ -136,7 +139,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* ── Aster : la suite logique, plonger ── */}
-      <section aria-labelledby="t-aster" className={`${wrap} ${gap}`}><AsterBand t={t.aster} locale={locale} /></section>
+      <section aria-labelledby="t-aster" className={gap}>
+        <div className={wrap}><AsterBand t={t.aster} locale={locale} /></div>
+        {experiences.length > 3 && <AsterMarquee items={experiences} t={t.aster.live} locale={locale} />}
+      </section>
 
       {/* ── Pourquoi t'y fier : les preuves, et un calcul posé ── */}
       <section aria-labelledby="t-confiance" className={`${wrap} ${gap}`}>
@@ -180,11 +186,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="blue-panel grid gap-10 p-5 py-9 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-14">
           <div>
             <p className="text-lg font-bold text-primary-600">{t.team.sub}</p>
-            <h2 id="t-equipe" className="h2 mt-1 max-sm:!text-[6.4vw]">{t.team.title.map((l) => <span key={l} className="block"><Branded text={l} /></span>)}</h2>
-            {t.team.home.map((x) => <p key={x} className="mt-4 text-base font-medium leading-relaxed text-gray-700 sm:text-[17px]"><Branded text={x} /></p>)}
-            <div className="mt-7"><Link href={`/${locale}/a-propos`} className={outlineBtn}>{t.team.more}</Link></div>
+            <h2 id="t-equipe" className="h2 mt-1">{t.team.title}</h2>
+            {t.team.home.map((x) => <p key={x} className="mt-4 text-base font-medium leading-relaxed text-gray-700 sm:text-[17px]">{x}</p>)}
+            <div className="mt-7"><Link href={`/${locale}/a-propos#methode`} className={outlineBtn}>{t.team.more}</Link></div>
           </div>
-          <Team t={t.team} compact />
+          <Team t={t.team} />
         </div>
       </section>
 

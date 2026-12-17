@@ -160,6 +160,18 @@ input[type='number']::-webkit-outer-spin-button {
   width: 2px;
   background: #bae6fd;
 }
+/* Sur ordinateur, les étapes de la méthode sont côte à côte : le trait devient horizontal */
+@media (min-width: 1024px) {
+  .path-row > .path-step:not(:last-child)::before { left: 56px; right: 12px; top: 21px; bottom: auto; width: auto; height: 2px; }
+}
+
+/* ───── Bandeau déroulant Aster ───── */
+.marquee { overflow-x: auto; scrollbar-width: none; }
+.marquee::-webkit-scrollbar { display: none; }
+.marquee-track { display: flex; width: max-content; animation: marquee calc(var(--n) * 8s) linear infinite; }
+.marquee[data-paused='true'] .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@media (hover: hover) { .marquee:hover .marquee-track { animation-play-state: paused; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ───── Mouvements qui répondent à un geste ───── */
 @keyframes menuIn {
@@ -180,8 +192,15 @@ input[type='number']::-webkit-outer-spin-button {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  .marquee-track > [inert], .marquee-toggle { display: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
 /* Charte : pas d'ombre portée sous les boutons des calculateurs (les anneaux de focus restent) */
 [class*="shadow-[0_2px_"] { box-shadow: none; }
+
+/* Outils avec une barre de résultat fixe en bas : le pied de page reste lisible jusqu'à la dernière ligne */
+@media (max-width: 1023px) {
+  body:has(.fixed.bottom-0.z-30) footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}

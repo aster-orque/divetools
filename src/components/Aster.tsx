@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { Branded } from '@/components/Brand'
-import { asterUrl, ASTER_PLACES } from '@/lib/links'
+import { asterUrl } from '@/lib/links'
 import type { FamilyId } from '@/lib/tools'
 import type fr from '@/i18n/dictionaries/fr'
 
@@ -25,20 +25,6 @@ export function AsterBand({ t, locale }: { t: T; locale: string }) {
           <a href={asterUrl(locale, 'experiences')} className={`${cta} press mt-7 min-h-[52px] px-7 text-base`}>{t.cta}</a>
         </div>
       </div>
-      <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-5 lg:grid-cols-4 lg:gap-5">
-        {ASTER_PLACES.map((p) => (
-          <li key={p.id}>
-            <a href={p.href(locale)} className="press group relative flex aspect-[4/5] items-end overflow-hidden rounded-2xl bg-primary-700 lg:aspect-square">
-              <Image src={`/photos/i-${p.id}.jpg`} alt="" fill sizes="(max-width: 1024px) 46vw, 290px" className="object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.04]" />
-              <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#06243a]/85 to-transparent" />
-              <span className="relative p-4 text-white sm:p-5">
-                <span className="block text-lg font-extrabold leading-snug sm:text-[22px]">{t.places[p.id].name}</span>
-                <span className="mt-0.5 block text-[13px] font-medium leading-snug sm:text-sm">{t.places[p.id].text}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }
