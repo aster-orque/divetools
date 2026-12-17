@@ -79,7 +79,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     return { id: p.id, name: txt.name, steps: p.steps.map((id, i) => ({ tool: id, href: tool(id).href, short: tool(id).short, ...txt.steps[i] })) }
   })
 
-  const families = FAMILIES.map((f) => ({ id: f.id, href: familyHref(locale, f.id), name: t.families[f.id].name, text: t.families[f.id].text, tools: f.tools.map((id) => ({ id, href: tool(id).href, short: tool(id).short, question: t.catalog.questions[id], does: t.cards[id].does })) }))
+  const families = FAMILIES.map((f) => ({ id: f.id, href: familyHref(locale, f.id), name: t.families[f.id].name, text: t.families[f.id].text, tools: f.tools.map((id) => ({ id, href: tool(id).href, short: tool(id).short, question: t.catalog.questions[id], ...t.cards[id] })) }))
 
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Orque Tools', url: `${BASE_URL}/${locale}`, description: dict.metadata.home.ogDescription, inLanguage: locale },

@@ -146,6 +146,9 @@ input[type='number']::-webkit-outer-spin-button {
   .blue-panel { @apply overflow-hidden rounded-[28px] border border-primary-100; background: linear-gradient(135deg, #f0f9ff 30%, #e0f2fe); }
 }
 
+/* Fond des dessins d'outils : l'eau, claire en haut et profonde en bas */
+.tool-visual { background: linear-gradient(175deg, #1c95db, #1284c7 35%, #0a5484); }
+
 /* Retour au doigt et à la souris : l'élément s'enfonce à peine */
 .press { transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
 .press:active { transform: scale(0.98); }

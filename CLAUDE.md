@@ -14,7 +14,7 @@ src/
     config.ts                   # LOCALES ['fr','en'], BASE_URL, getAlternates(path)
     get-dictionary.ts
     dictionaries/fr.ts, en.ts   # textes des outils, mêmes clés dans les deux langues
-    dictionaries/cards.fr.ts, cards.en.ts # une fiche par outil (does, give, get)
+    dictionaries/cards.fr.ts, cards.en.ts # une fiche par outil (does, et ex : l'exemple affiché)
     dictionaries/site.fr.ts, site.en.ts # textes du site : accueil, navigation, à propos, pied de page
   lib/
     tools.ts                    # REGISTRE UNIQUE des outils : familles, « Et ensuite ? », parcours, outils populaires
@@ -35,7 +35,7 @@ src/
     PressureConverter.tsx       # composant client de l'outil (StatCard, NumInput, onglets…)
     DisclaimerModal.tsx         # avertissement sécurité, à mettre sur chaque page outil
     Navbar.tsx, Footer.tsx, ToolSearch.tsx, ToolIcon.tsx, Brand.tsx
-    ToolCard.tsx                # fiche d'un outil : question, ce qu'il permet, « Tu donnes », « Tu obtiens »
+    ToolCard.tsx                # carte d'un outil : ToolVisual.tsx (dessin et exemple de résultat), question, ce qu'il permet
     ExperienceCard.tsx          # une expérience Aster (bandeau de l'accueil, pages par famille)
     ToolFrame.tsx               # ToolHeader et ToolOutro, en haut et en bas de chaque page outil
     home/Explorer.tsx (onglets par famille), home/DepthScrubber.tsx, home/Paths.tsx, home/useTabs.ts, home/AsterMarquee.tsx (expériences lues par src/lib/aster.ts, gardées 12 h), Aster.tsx, Team.tsx (Maxime et Étienne seulement)
@@ -59,7 +59,7 @@ Un outil `<slug>` (slug en français, minuscules, tirets : `gas-blender`, `conso
    L'accueil, le menu, la recherche, le middleware et le sitemap suivent tout seuls
    (ceci remplace les étapes `TOOLS_CONFIG`, `SLUGS`, `KNOWN_PAGES` citées dans `.claude/agents/`).
 5. `src/components/ToolIcon.tsx` : une icône au trait pour le slug (pas d'emoji).
-6. `cards.fr.ts` et `cards.en.ts` : la fiche de l'outil. `site.fr.ts` et `site.en.ts` : sa question dans `catalog.questions`, et des mots de recherche dans les alias si besoin.
+6. `cards.fr.ts` et `cards.en.ts` : la fiche de l'outil, et son dessin dans `ToolVisual.tsx`. `site.fr.ts` et `site.en.ts` : sa question dans `catalog.questions`, et des mots de recherche dans les alias si besoin.
 7. `public/og-<slug>.png` (1200×630).
 
 ## Règles SEO (à respecter pour chaque outil)

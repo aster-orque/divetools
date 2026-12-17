@@ -86,8 +86,8 @@ export default async function FamilyPage({ params }: Params) {
       {/* ── Une carte par outil ── */}
       <section aria-labelledby="t-cartes" className={`${wrap} pt-12 lg:pt-16`}>
         <h2 id="t-cartes" className="h2">{t.toolsTitle}</h2>
-        <ul className={`mt-7 grid gap-4 md:grid-cols-2 lg:gap-5 ${tools.length === 6 ? 'xl:grid-cols-3' : 'xl:grid-cols-4'}`}>
-          {tools.map((x) => <li key={x.id}><ToolCard tool={x} labels={t} /></li>)}
+        <ul className={`mt-7 grid gap-4 sm:grid-cols-2 lg:gap-5 ${tools.length === 6 ? 'lg:grid-cols-3' : 'xl:grid-cols-4'}`}>
+          {tools.map((x) => <li key={x.id}><ToolCard tool={x} /></li>)}
         </ul>
       </section>
 
