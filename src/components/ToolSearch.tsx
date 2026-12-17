@@ -4,7 +4,7 @@ import { useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import ToolIcon from '@/components/ToolIcon'
-import { normalize, type ToolId, type ToolItem } from '@/lib/tools'
+import { normalize, type ToolItem } from '@/lib/tools'
 
 const MAX = 6
 
@@ -25,14 +25,12 @@ function rank(tools: ToolItem[], query: string) {
 }
 
 /** Recherche d'outil (champ + liste), au clavier comme au doigt. */
-export default function ToolSearch({ tools, labels, autoFocus = false, inline = false, suggest, onPick }: {
+export default function ToolSearch({ tools, labels, autoFocus = false, inline = false, onPick }: {
   tools: ToolItem[]
-  labels: { label: string; placeholder: string; empty: string; results: string; clear: string; popular?: string }
+  labels: { label: string; placeholder: string; empty: string; results: string; clear: string }
   autoFocus?: boolean
   /** Liste dans le flux (fenêtre de recherche, menu mobile) au lieu de flotter sous le champ. */
   inline?: boolean
-  /** Grand champ de l'accueil : bouton rond, et ces outils proposés dès qu'on clique dedans. */
-  suggest?: ToolId[]
   onPick?: () => void
 }) {
   const id = useId()
@@ -40,10 +38,10 @@ export default function ToolSearch({ tools, labels, autoFocus = false, inline = 
   const input = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(suggest ? -1 : 0)
+  const [active, setActive] = useState(0)
   const typed = query.trim() !== ''
-  const found = useMemo(() => (typed || !suggest ? rank(tools, query) : suggest.map((x) => tools.find((y) => y.id === x)!)), [tools, query, typed, suggest])
-  const show = (open || inline) && (typed || !!suggest)
+  const found = useMemo(() => rank(tools, query), [tools, query])
+  const show = (open || inline) && typed
 
   const go = (t: ToolItem) => {
     setOpen(false)
@@ -53,8 +51,8 @@ export default function ToolSearch({ tools, labels, autoFocus = false, inline = 
 
   return (
     <div className="relative" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false) }}>
-      <div className={`flex items-center gap-3 rounded-full bg-white pl-5 ${suggest ? 'h-16 pr-2 focus-within:ring-4 focus-within:ring-white/40 sm:h-[68px] sm:pl-7' : 'h-14 border border-gray-300 pr-2 transition-colors focus-within:border-primary'}`}>
-        {!suggest && <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-gray-500" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>}
+      <div className="flex h-14 items-center gap-3 rounded-full border border-gray-300 bg-white pl-5 pr-2 transition-colors focus-within:border-primary">
+        <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-gray-500" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
         <input
           ref={input}
           type="text"
@@ -71,7 +69,7 @@ export default function ToolSearch({ tools, labels, autoFocus = false, inline = 
           placeholder={labels.placeholder}
           value={query}
           onFocus={() => setOpen(true)}
-          onChange={(e) => { setQuery(e.target.value); setActive(e.target.value.trim() || !suggest ? 0 : -1); setOpen(true) }}
+          onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true) }}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown' && found.length) { e.preventDefault(); setActive((a) => (a + 1) % found.length) }
             else if (e.key === 'ArrowUp' && found.length) { e.preventDefault(); setActive((a) => (a <= 0 ? found.length : a) - 1) }
@@ -85,16 +83,10 @@ export default function ToolSearch({ tools, labels, autoFocus = false, inline = 
             <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         )}
-        {suggest && (
-          <button type="button" aria-label={labels.label} onClick={() => { if (typed && found[active]) go(found[active]); else { input.current?.focus(); setOpen(true) } }} className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white hover:bg-primary-600 sm:h-[52px] sm:w-[52px]">
-            <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-          </button>
-        )}
       </div>
 
       {show && (
         <div className={inline ? 'mt-3' : 'absolute inset-x-0 top-full z-30 mt-2 rounded-2xl border border-gray-200 bg-white p-2 text-left'}>
-          {!typed && labels.popular && <p className="px-3 pb-1 pt-2 text-sm font-bold text-primary-600">{labels.popular}</p>}
           <ul id={`${id}-list`} role="listbox" aria-label={labels.results}>
             {found.map((t, i) => (
               <li key={t.id} id={`${id}-${t.id}`} role="option" aria-selected={i === active}>

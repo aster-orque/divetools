@@ -137,12 +137,6 @@ input[type='number']::-webkit-outer-spin-button {
 
 /* ───── Accueil ───── */
 @layer components {
-  .h1-hero {
-    @apply font-extrabold text-white;
-    font-size: clamp(1.9rem, 0.6rem + 5.9vw, 5rem);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-  }
   .blue-panel { @apply overflow-hidden rounded-[28px] border border-primary-100; background: linear-gradient(135deg, #f0f9ff 30%, #e0f2fe); }
 }
 
@@ -184,9 +178,7 @@ input[type='number']::-webkit-outer-spin-button {
   from { opacity: 0; transform: translateX(-10px); }
 }
 .animate-menu { animation: menuIn 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes heroIn { from { opacity: 0; transform: translateY(18px); } }
 @keyframes photoIn { from { clip-path: inset(0 100% 0 0 round 28px); } to { clip-path: inset(0 round 28px); } }
-.hero-in { animation: heroIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i) * 70ms) backwards; }
 .panel-photo { animation: photoIn 0.5s cubic-bezier(0.77, 0, 0.175, 1); }
 .panel-card { animation: menuIn 0.28s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i) * 35ms) backwards; }
 [role='tabpanel']:not([hidden]) .path-step { animation: stepIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms) backwards; }

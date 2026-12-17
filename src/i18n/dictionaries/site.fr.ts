@@ -67,10 +67,8 @@ const site = {
     close: 'Fermer',
   },
   hero: {
-    title: ['Calcule, comprends,', 'puis plonge.'],
-    lead: '{n} outils gratuits pour préparer ta plongée, avec l’explication de chaque résultat.',
-    popular: 'Les plus utiles',
-    coverAlt: 'Un plongeur avec un bloc de nitrox passe au-dessus du récif, face à une tortue marine',
+    title: 'Ta boîte à outils de plongée',
+    lead: '{n} outils gratuits, rangés par famille. Chaque résultat est expliqué.',
     photoAlt: 'Un plongeur photographie une tortue marine au-dessus du récif',
   },
   scrubber: {
@@ -246,9 +244,9 @@ const site = {
   },
   cards,
   catalog: {
-    sub: 'Les outils',
+    sub: 'Un exemple par outil',
     title: 'Pose ta question, ouvre l’outil',
-    text: '{n} outils en cinq familles. Chacun répond à une seule question.',
+    text: 'Choisis une famille : chaque carte montre un résultat calculé par l’outil.',
     tabs: 'Familles d’outils',
     /** La question à laquelle répond chaque outil (accueil). */
     questions: {

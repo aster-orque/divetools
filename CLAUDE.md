@@ -38,7 +38,7 @@ src/
     ToolCard.tsx                # carte d'un outil : ToolVisual.tsx (dessin et exemple de résultat), question, ce qu'il permet
     ExperienceCard.tsx          # une expérience Aster (bandeau de l'accueil, pages par famille)
     ToolFrame.tsx               # ToolHeader et ToolOutro, en haut et en bas de chaque page outil
-    home/Explorer.tsx (onglets par famille), home/DepthScrubber.tsx, home/Paths.tsx, home/useTabs.ts, home/AsterMarquee.tsx (expériences lues par src/lib/aster.ts, gardées 12 h), Aster.tsx, Team.tsx (Maxime et Étienne seulement)
+    home/Toolbox.tsx (ouverture : les 30 outils rangés par famille), home/Explorer.tsx (onglets par famille), home/DepthScrubber.tsx, home/Paths.tsx, home/useTabs.ts, home/AsterMarquee.tsx (expériences lues par src/lib/aster.ts, gardées 12 h), Aster.tsx, Team.tsx (Maxime et Étienne seulement)
 public/
   og-<slug>.png                 # image Open Graph 1200×630 par outil
 ```

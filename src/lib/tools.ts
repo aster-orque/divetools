@@ -75,8 +75,6 @@ export type PathId = (typeof PATHS)[number]['id']
 /** Parcours montré sur la page de chaque famille. */
 export const FAMILY_PATH: Record<FamilyId, PathId> = { preparer: 'loisir', nitrox: 'nitrox', oxygene: 'successive', trimix: 'trimix', recycleur: 'recycleur' }
 
-export const POPULAR: ToolId[] = ['nitrox', 'consommation', 'mod', 'lestage', 'gas-blender']
-
 /** Outil prêt à afficher (menu, recherche). */
 export type ToolItem = { id: ToolId; href: string; short: string; title: string; description: string; family: FamilyId; search: string }
 

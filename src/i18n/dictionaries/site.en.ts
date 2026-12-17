@@ -65,10 +65,8 @@ const site = {
     close: 'Close',
   },
   hero: {
-    title: ['Run the numbers,', 'then dive.'],
-    lead: '{n} free tools to prepare your dive, with every result explained.',
-    popular: 'Most useful',
-    coverAlt: 'A diver with a nitrox tank swims over the reef, facing a sea turtle',
+    title: 'Your dive toolbox',
+    lead: '{n} free tools, sorted by family. Every result is explained.',
     photoAlt: 'A diver photographing a sea turtle above the reef',
   },
   scrubber: {
@@ -243,9 +241,9 @@ const site = {
   },
   cards,
   catalog: {
-    sub: 'The tools',
+    sub: 'One example per tool',
     title: 'Ask your question, open the tool',
-    text: '{n} tools in five families. Each one answers a single question.',
+    text: 'Pick a family: each card shows a result worked out by the tool.',
     tabs: 'Tool families',
     /** La question à laquelle répond chaque outil (accueil). */
     questions: {

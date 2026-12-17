@@ -6,6 +6,7 @@ import ToolSearch from '@/components/ToolSearch'
 import DepthScrubber from '@/components/home/DepthScrubber'
 import Paths from '@/components/home/Paths'
 import Explorer from '@/components/home/Explorer'
+import Toolbox from '@/components/home/Toolbox'
 import Team from '@/components/Team'
 import { AsterHow, AsterIntro } from '@/components/Aster'
 import AsterMarquee from '@/components/home/AsterMarquee'
@@ -14,7 +15,7 @@ import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates } from '@/i18n/config'
 import { PROJECT_LINKS, SOCIALS } from '@/lib/links'
 import { mod, modRaw, pMax } from '@/lib/mod/engine'
-import { FAMILIES, familyHref, PATHS, POPULAR, TOOL_IDS, toolItems } from '@/lib/tools'
+import { FAMILIES, familyHref, PATHS, TOOL_IDS, toolItems } from '@/lib/tools'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -99,30 +100,28 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* ── Ouverture : une photo, un titre, une recherche ── */}
-      <section className="relative flow-root">
-        <div className="absolute inset-0 overflow-hidden bg-primary-700">
-          <Image src="/photos/hero.jpg" alt={t.hero.coverAlt} width={2146} height={1533} priority sizes="(max-width: 1279px) 1280px, 100vw" className="h-[900px] w-full max-w-none object-cover object-[41%_0] xl:h-auto" />
+      {/* ── Ouverture : la boîte à outils, les 30 outils visibles d'un coup ── */}
+      <section className={`${wrap} pt-7 sm:pt-10`}>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <div>
+            <h1 className="h1-page text-balance">{t.hero.title}</h1>
+            <p className="mt-2 text-base font-medium leading-relaxed text-gray-600 sm:text-[17px]">{num(t.hero.lead)}</p>
+          </div>
+          <div className="relative z-20 w-full shrink-0 lg:w-[400px]"><ToolSearch tools={tools} labels={t.search} /></div>
         </div>
-        <div className={`${wrap} relative flex min-h-[640px] flex-col items-center pt-12 text-center sm:pt-16 lg:min-h-[max(660px,51vw)] lg:pt-[4.4vw]`}>
-          <h1 className="h1-hero">{t.hero.title.map((l, i) => <span key={l} className="hero-in block" style={{ '--i': i } as React.CSSProperties}>{l}</span>)}</h1>
-          <p className="hero-in mt-4 max-w-[560px] lg:mt-6 text-base font-semibold leading-relaxed text-white sm:text-xl" style={{ '--i': 2 } as React.CSSProperties}>{num(t.hero.lead)}</p>
-          <div className="hero-in relative z-20 mt-6 w-full max-w-[640px] sm:mt-7" style={{ '--i': 3 } as React.CSSProperties}><ToolSearch tools={tools} labels={{ ...t.search, popular: t.hero.popular }} suggest={POPULAR} /></div>
-        </div>
-        <div className={`${wrap} relative -mb-16 lg:-mb-10`}>
-          <ul className="grid grid-cols-2 overflow-hidden rounded-2xl border border-gray-200 bg-white lg:grid-cols-4">
-            {t.facts.map((f, i) => (
-              <li key={f.title} className="-mb-px -mr-px flex flex-col gap-2 border-b border-r border-gray-200 p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-5">
-                <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">{FACT_ICONS[i]}</svg>
-                <span><span className="block text-[15px] font-extrabold leading-snug text-black">{f.title}</span><span className="mt-0.5 block text-[13px] font-medium leading-snug text-gray-600">{num(f.text)}</span></span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <div className="mt-6 lg:mt-7"><Toolbox families={families} /></div>
+      <ul className="mt-4 grid grid-cols-2 overflow-hidden rounded-2xl border border-gray-200 bg-white lg:grid-cols-4">
+        {t.facts.map((f, i) => (
+          <li key={f.title} className="-mb-px -mr-px flex flex-col gap-2 border-b border-r border-gray-200 p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-5">
+            <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">{FACT_ICONS[i]}</svg>
+            <span><span className="block text-[15px] font-extrabold leading-snug text-black">{f.title}</span><span className="mt-0.5 block text-[13px] font-medium leading-snug text-gray-600">{num(f.text)}</span></span>
+          </li>
+        ))}
+      </ul>
       </section>
 
       {/* ── Trouver son outil ── */}
-      <section id="outils" aria-labelledby="t-outils" className={`${wrap} relative scroll-mt-20 pt-28 sm:pt-32 lg:pt-36`}>
+      <section id="outils" aria-labelledby="t-outils" className={`${wrap} relative scroll-mt-20 ${gap}`}>
         {FAMILIES.map((f) => <span key={f.id} id={f.id} className="absolute top-12 scroll-mt-16" />)}
         <Head id="t-outils" sub={t.catalog.sub} title={t.catalog.title} text={num(t.catalog.text)} />
         <div className="mt-7"><Explorer families={families} see={t.family.see} label={t.catalog.tabs} /></div>
