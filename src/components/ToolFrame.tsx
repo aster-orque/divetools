@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { AsterCard } from '@/components/Aster'
 import ToolIcon from '@/components/ToolIcon'
-import { familyOf, NEXT, toolItems, type ToolId } from '@/lib/tools'
+import { familyHref, familyOf, NEXT, toolItems, type ToolId } from '@/lib/tools'
 import type fr from '@/i18n/dictionaries/fr'
 
 type Dict = typeof fr
@@ -16,7 +16,7 @@ export function ToolHeader({ id, dict, locale, title, subtitle }: { id: ToolId; 
       <nav aria-label={home} className="flex flex-wrap items-center gap-x-2 text-sm font-semibold text-gray-600">
         <Link href={`/${locale}`} className="inline-flex min-h-9 items-center transition-colors hover:text-primary">{home}</Link>
         <span aria-hidden className="text-gray-300">/</span>
-        <Link href={`/${locale}#${family}`} className="inline-flex min-h-9 items-center text-primary-600 transition-colors hover:underline">{dict.site.families[family].name}</Link>
+        <Link href={familyHref(locale, family)} className="inline-flex min-h-9 items-center text-primary-600 transition-colors hover:underline">{dict.site.families[family].name}</Link>
       </nav>
       <div className="mt-2 flex items-start gap-3 md:items-center md:gap-4">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary md:h-14 md:w-14"><ToolIcon id={id} className="h-6 w-6 md:h-7 md:w-7" /></span>

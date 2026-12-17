@@ -14,6 +14,7 @@ src/
     config.ts                   # LOCALES ['fr','en'], BASE_URL, getAlternates(path)
     get-dictionary.ts
     dictionaries/fr.ts, en.ts   # textes des outils, mêmes clés dans les deux langues
+    dictionaries/cards.fr.ts, cards.en.ts # une fiche par outil (does, give, get)
     dictionaries/site.fr.ts, site.en.ts # textes du site : accueil, navigation, à propos, pied de page
   lib/
     tools.ts                    # REGISTRE UNIQUE des outils : familles, « Et ensuite ? », parcours, outils populaires
@@ -25,6 +26,7 @@ src/
     [locale]/
       layout.tsx                # <html>, metadata globale, Navbar, Footer, police Poppins (next/font)
       page.tsx                  # accueil : recherche, échelle de profondeur, parcours, familles, confiance, Maxime, FAQ
+      outils/[famille]/page.tsx # page par famille (adresses : FAMILY_SLUGS dans lib/tools.ts), une ToolCard par outil
       a-propos/page.tsx         # qui fait les outils, #methode, #sources, #limites
       nitrox/page.tsx           # page outil de référence
       convertisseur/page.tsx    # page outil de référence (la plus récente, à copier)
@@ -33,6 +35,8 @@ src/
     PressureConverter.tsx       # composant client de l'outil (StatCard, NumInput, onglets…)
     DisclaimerModal.tsx         # avertissement sécurité, à mettre sur chaque page outil
     Navbar.tsx, Footer.tsx, ToolSearch.tsx, ToolIcon.tsx, Brand.tsx
+    ToolCard.tsx                # fiche d'un outil : question, ce qu'il permet, « Tu donnes », « Tu obtiens »
+    ExperienceCard.tsx          # une expérience Aster (bandeau de l'accueil, pages par famille)
     ToolFrame.tsx               # ToolHeader et ToolOutro, en haut et en bas de chaque page outil
     home/Explorer.tsx (onglets par famille), home/DepthScrubber.tsx, home/Paths.tsx, home/useTabs.ts, home/AsterMarquee.tsx (expériences lues par src/lib/aster.ts, gardées 12 h), Aster.tsx, Team.tsx (Maxime et Étienne seulement)
 public/
@@ -55,7 +59,7 @@ Un outil `<slug>` (slug en français, minuscules, tirets : `gas-blender`, `conso
    L'accueil, le menu, la recherche, le middleware et le sitemap suivent tout seuls
    (ceci remplace les étapes `TOOLS_CONFIG`, `SLUGS`, `KNOWN_PAGES` citées dans `.claude/agents/`).
 5. `src/components/ToolIcon.tsx` : une icône au trait pour le slug (pas d'emoji).
-6. `site.fr.ts` et `site.en.ts` : des mots de recherche dans les alias si besoin.
+6. `cards.fr.ts` et `cards.en.ts` : la fiche de l'outil. `site.fr.ts` et `site.en.ts` : sa question dans `catalog.questions`, et des mots de recherche dans les alias si besoin.
 7. `public/og-<slug>.png` (1200×630).
 
 ## Règles SEO (à respecter pour chaque outil)

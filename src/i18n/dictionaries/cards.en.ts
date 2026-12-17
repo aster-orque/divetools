@@ -1,0 +1,36 @@
+import type fr from './cards.fr'
+
+const cards: typeof fr = {
+  planif: { does: 'Know when to leave the bottom and what must be left in your tank.', give: 'Your tank, its pressure, your depth', get: 'Turn pressure and time to surface, gas at 12 m, reserve' },
+  consommation: { does: 'Measure your air use and see how long your tank lasts.', give: 'Your tank, your depth, your air use', get: 'Litres per minute at depth and tank duration' },
+  lestage: { does: 'Adjust your weights when you change tank or water.', give: 'Your usual weights, both tanks, the water', get: 'The kilos to add or remove' },
+  courants: { does: 'Pick your entry time around the tide.', give: 'High water time, tidal coefficient, site speeds', get: 'Current strength, slack water and calm slots' },
+  'bilan-thermique': { does: 'See whether your suit is enough for this water.', give: 'Temperature, duration, suit', get: 'Heat lost and suggested protection' },
+  'plongee-altitude': { does: 'Adapt your dive table to a mountain lake.', give: 'Lake altitude, depth, mix', get: 'Depth to read, actual stops, ascent rate' },
+  convertisseur: { does: 'Switch between metres and feet, bar and psi.', give: 'A depth, a pressure or a temperature', get: 'The converted value, in fresh or salt water' },
+  'saturation-azote': { does: 'Watch nitrogen enter and leave your body.', give: 'Depth, bottom time, gas', get: 'An animated chart, from descent to surface' },
+  nitrox: { does: 'Get the key figures of a nitrox dive in one place.', give: 'Your O2 %, your max PpO2, your depth', get: 'Max depth, best mix and CNS %' },
+  'best-mix': { does: 'Find the richest nitrox for your depth.', give: 'Max depth and PpO2 limit', get: 'The O2 % to ask for, and the closest standard mix' },
+  mod: { does: 'Know the depth you must never exceed with your tank.', give: 'Your analysed O2 % and your PpO2 limit', get: 'Your max depth, at sea, in a lake or at altitude' },
+  ppo2: { does: 'Check the oxygen you breathe, from the bottom to your stops.', give: 'Your mix and your depth', get: 'PpO2 at the bottom and at every stop' },
+  ead: { does: 'Use your air table with nitrox.', give: 'Your mix and your depth', get: 'The depth to read and the MN90 row' },
+  'etiquette-nitrox': { does: 'Analyse your tank and label it without missing a thing.', give: 'Your analysis, the pressure, your initials', get: 'A label to copy and a fill log' },
+  cns: { does: 'Work out the oxygen dose of your dive, stops included.', give: 'Mix, depth, duration, stops', get: 'Your CNS % and your max bottom time' },
+  'cns-intervalle': { does: 'Know when you can dive again after a nitrox dive.', give: 'Your CNS % on surfacing and your target', get: 'How long to wait and your next entry time' },
+  'cns-reduction': { does: 'See how much CNS is left after your break.', give: 'Your CNS % on surfacing and your interval', get: 'The CNS to carry over to the next dive' },
+  otu: { does: 'Track the oxygen dose to your lungs over several days.', give: 'Mix, depth, duration, dives of the day', get: 'Your OTUs and what is left before your limit' },
+  'gas-blender': { does: 'Fill your nitrox step by step, on the gauge.', give: 'Your tank, the mix you want, your gases', get: 'Every step, with the pressure to read' },
+  'trimix-composition': { does: 'Build the bottom trimix for your depth.', give: 'Depth, max PpO2, accepted narcosis', get: 'The mix to order and its density' },
+  end: { does: 'Measure the narcosis and density of your mix.', give: 'Your O2, your helium, your depth', get: 'Equivalent depth on air and gas density' },
+  'trimix-pp': { does: 'Blend your trimix by partial pressures.', give: 'What is left in the tank and the trimix you want', get: 'The helium, O2 and air to add, on the gauge' },
+  'trimix-stick': { does: 'Blend your trimix with a nitrox stick.', give: 'Your tank, the trimix you want, the stick limit', get: 'The helium pressure and the O2 % to set' },
+  'trimix-stick-double': { does: 'Fill trimix continuously, with two oxygen analysers.', give: 'Your tank and the trimix you want', get: 'The values to set on both analysers' },
+  'trimix-masse': { does: 'Blend your trimix by weighing your tank.', give: 'Your tank, what is left, the trimix you want', get: 'Grams of each gas and the scale reading' },
+  compresseur: { does: 'Work out what a fill costs and when the purchase pays off.', give: 'Price, maintenance, fills per year', get: 'Cost per fill, break-even and payback years' },
+  'scr-fio2': { does: 'Estimate the oxygen you really breathe in the loop.', give: 'Your gas, your orifice flow, your effort', get: 'O2 breathed, max depth and duration' },
+  'scr-metabolique': { does: 'Measure the oxygen your body uses during a dive.', give: 'Your gas and the PpO2 read at each stop', get: 'Your O2 consumption and your flow margin' },
+  'buse-sonique': { does: 'Check how deep your orifice keeps its flow.', give: 'Your gas and your regulator pressure', get: 'Max depth at constant flow' },
+  bailout: { does: 'Plan the gas to surface if the rebreather stops.', give: 'Depth, air use under stress, stops', get: 'Litres needed and the tank to carry' },
+}
+
+export default cards

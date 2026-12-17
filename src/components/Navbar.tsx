@@ -6,10 +6,10 @@ import { usePathname } from 'next/navigation'
 import { Orque } from '@/components/Brand'
 import ToolSearch from '@/components/ToolSearch'
 import { LOCALES } from '@/i18n/config'
-import { FAMILIES, type FamilyId, type ToolItem } from '@/lib/tools'
+import { FAMILIES, familyHref, type FamilyId, type ToolItem } from '@/lib/tools'
 
 type Labels = {
-  tools: string; allTools: string; paths: string; method: string; about: string; blog: string
+  tools: string; family: string; allTools: string; paths: string; method: string; about: string; blog: string
   search: string; book: string; openMenu: string; closeMenu: string; main: string; language: string
 }
 type SearchLabels = { label: string; placeholder: string; empty: string; results: string; clear: string; close: string }
@@ -99,7 +99,7 @@ export default function Navbar({ locale, labels: t, search, tools, families }: {
             <div className="mx-auto grid max-w-[1240px] grid-cols-5 gap-6 px-6 py-9">
               {FAMILIES.map((f) => (
                 <div key={f.id}>
-                  <Link href={`${home}#${f.id}`} onClick={closeAll} className="text-[15px] font-extrabold leading-snug text-primary-600 hover:underline">{families[f.id].name}</Link>
+                  <Link href={familyHref(locale, f.id)} onClick={closeAll} className="text-[15px] font-extrabold leading-snug text-primary-600 hover:underline">{families[f.id].name}</Link>
                   <ul className="mt-2">
                     {tools.filter((x) => x.family === f.id).map((x) => (
                       <li key={x.id}>
@@ -122,6 +122,7 @@ export default function Navbar({ locale, labels: t, search, tools, families }: {
                   {families[f.id].name}<Chevron className="h-5 w-5 text-primary transition-transform duration-200 group-open:rotate-180" />
                 </summary>
                 <ul className="grid grid-cols-1 pb-3 min-[430px]:grid-cols-2 min-[430px]:gap-x-4">
+                  <li className="min-[430px]:col-span-2"><Link href={familyHref(locale, f.id)} onClick={closeAll} className="flex min-h-11 items-center text-base font-bold text-primary-600">{t.family}</Link></li>
                   {tools.filter((x) => x.family === f.id).map((x) => (
                     <li key={x.id}>
                       <Link href={x.href} onClick={closeAll} aria-current={x.href === pathname ? 'page' : undefined} className={`flex min-h-11 items-center text-base font-medium ${x.href === pathname ? 'font-bold text-primary' : 'text-gray-700'}`}>{x.short}</Link>

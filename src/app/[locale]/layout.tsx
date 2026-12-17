@@ -86,7 +86,7 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-white text-black">
         <a href="#contenu" className="sr-only z-[110] rounded-full bg-primary px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3">{dict.site.nav.skip}</a>
-        <Navbar locale={locale} labels={dict.site.nav} search={dict.site.search} tools={toolItems(dict, locale)} families={dict.site.families} />
+        <Navbar locale={locale} labels={{ ...dict.site.nav, family: dict.site.family.all }} search={dict.site.search} tools={toolItems(dict, locale)} families={dict.site.families} />
         <main id="contenu" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <Footer locale={locale} site={dict.site} />
       </body>

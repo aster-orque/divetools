@@ -7,14 +7,14 @@ import DepthScrubber from '@/components/home/DepthScrubber'
 import Paths from '@/components/home/Paths'
 import Explorer from '@/components/home/Explorer'
 import Team from '@/components/Team'
-import { AsterBand } from '@/components/Aster'
+import { AsterHow, AsterIntro } from '@/components/Aster'
 import AsterMarquee from '@/components/home/AsterMarquee'
-import { getAsterExperiences } from '@/lib/aster'
+import { getAsterCounts, getAsterExperiences } from '@/lib/aster'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates } from '@/i18n/config'
 import { PROJECT_LINKS, SOCIALS } from '@/lib/links'
 import { mod, modRaw, pMax } from '@/lib/mod/engine'
-import { FAMILIES, PATHS, POPULAR, TOOL_IDS, toolItems } from '@/lib/tools'
+import { FAMILIES, familyHref, PATHS, POPULAR, TOOL_IDS, toolItems } from '@/lib/tools'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -59,7 +59,7 @@ const FACT_ICONS = [
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  const experiences = await getAsterExperiences(locale)
+  const [experiences, counts] = await Promise.all([getAsterExperiences(locale), getAsterCounts()])
   const dict = await getDictionary(locale as Locale)
   const t = dict.site
   const tools = toolItems(dict, locale)
@@ -79,7 +79,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     return { id: p.id, name: txt.name, steps: p.steps.map((id, i) => ({ tool: id, href: tool(id).href, short: tool(id).short, ...txt.steps[i] })) }
   })
 
-  const families = FAMILIES.map((f) => ({ id: f.id, name: t.families[f.id].name, text: t.families[f.id].text, tools: f.tools.map((id) => ({ id, href: tool(id).href, short: tool(id).short, question: t.catalog.questions[id] })) }))
+  const families = FAMILIES.map((f) => ({ id: f.id, href: familyHref(locale, f.id), name: t.families[f.id].name, text: t.families[f.id].text, tools: f.tools.map((id) => ({ id, href: tool(id).href, short: tool(id).short, question: t.catalog.questions[id], does: t.cards[id].does })) }))
 
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Orque Tools', url: `${BASE_URL}/${locale}`, description: dict.metadata.home.ogDescription, inLanguage: locale },
@@ -125,7 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="outils" aria-labelledby="t-outils" className={`${wrap} relative scroll-mt-20 pt-28 sm:pt-32 lg:pt-36`}>
         {FAMILIES.map((f) => <span key={f.id} id={f.id} className="absolute top-12 scroll-mt-16" />)}
         <Head id="t-outils" sub={t.catalog.sub} title={t.catalog.title} text={num(t.catalog.text)} />
-        <div className="mt-7"><Explorer families={families} label={t.catalog.tabs} /></div>
+        <div className="mt-7"><Explorer families={families} see={t.family.see} label={t.catalog.tabs} /></div>
       </section>
 
       {/* ── Essayer : la photo qui sert d'échelle de profondeur ── */}
@@ -140,8 +140,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* ── Aster : la suite logique, plonger ── */}
       <section aria-labelledby="t-aster" className={gap}>
-        <div className={wrap}><AsterBand t={t.aster} locale={locale} /></div>
+        <div className={wrap}><AsterIntro t={t.aster} locale={locale} counts={counts} /></div>
         {experiences.length > 3 && <AsterMarquee items={experiences} t={t.aster.live} locale={locale} />}
+        <div className={`${wrap} mt-8 lg:mt-12`}><AsterHow t={t.aster} /></div>
       </section>
 
       {/* ── Pourquoi t'y fier : les preuves, et un calcul posé ── */}

@@ -1,3 +1,4 @@
+import cards from './cards.en'
 /** Site chrome copy (menu, home, about page, tool follow-ups, footer). Same keys as site.fr.ts.
  *  {orque} renders the « Orque. » brand; {n} the number of tools. */
 const site = {
@@ -158,6 +159,92 @@ const site = {
       },
     },
   },
+  family: {
+    crumb: 'Tools',
+    count: '{n} tools',
+    nav: 'Tool families',
+    give: 'You enter',
+    get: 'You get',
+    open: 'Open the tool',
+    see: 'See the family',
+    all: 'The whole family',
+    toolsTitle: 'What you can work out',
+    orderSub: 'Step by step',
+    keySub: 'Good to know',
+    pages: {
+      preparer: {
+        metaTitle: 'Dive planning: {n} free tools',
+        metaDescription: 'Air use, weighting, currents, cold, altitude: {n} free calculators to plan your dive, each result explained.',
+        title: ['Plan your dive', 'while you are dry.'],
+        lead: 'How much gas, how much lead, what time to go and which suit to wear. Sort it out on land, then just enjoy the dive.',
+        order: 'Your recreational dive, in order',
+        key: 'Three things that change your dive',
+        facts: [
+          { title: 'Air goes faster at depth', text: 'At 20 m the pressure is 3 bar. Every breath takes three times more air than at the surface.' },
+          { title: 'Your lead depends on the tank', text: 'Aluminium and steel tanks do not float the same way. Neither do you in fresh and salt water.' },
+          { title: 'Stops are the cold part', text: 'You barely move, so your body cools faster than when you are finning.' },
+        ],
+        aster: { title: 'Dive planned? Book it', text: 'Dives with centres checked by our team.' },
+      },
+      nitrox: {
+        metaTitle: 'Nitrox: {n} free calculators',
+        metaDescription: 'MOD, best mix, PpO2, EAD, tank label: {n} free nitrox calculators to choose your mix and know your maximum depth.',
+        title: ['Dive nitrox,', 'get it right.'],
+        lead: 'Which mix to choose, how deep to take it, which row to read in your table and what to write on your tank.',
+        order: 'Your nitrox dive, in order',
+        key: 'Nitrox in three ideas',
+        facts: [
+          { title: 'More oxygen, less nitrogen', text: 'At the same depth, your body takes up less nitrogen than on air.' },
+          { title: 'A depth to respect', text: 'Too much oxygen under pressure becomes toxic. Nx32 stops at 33 m, for a PpO2 of 1.4 bar.' },
+          { title: 'One tank, one analysis', text: 'Always measure the mix yourself before diving, and write it on the tank.' },
+        ],
+        aster: { title: 'Not nitrox certified yet?', text: 'Take the course with a centre checked by our team.' },
+      },
+      oxygene: {
+        metaTitle: 'Oxygen in diving: CNS and OTU',
+        metaDescription: 'CNS %, surface interval, residual CNS and OTU: {n} free calculators to track your oxygen dose on nitrox or trimix dives.',
+        title: ['Track your oxygen,', 'dive after dive.'],
+        lead: 'Nitrox and deco gases add oxygen. These tools count your dose over a dive, a day or a week.',
+        order: 'Your day of diving, in order',
+        key: 'Oxygen in three ideas',
+        facts: [
+          { title: 'CNS, for the nervous system', text: 'It rises with PpO2 and time. Staying under 80% of the limit is advised.' },
+          { title: 'OTU, for the lungs', text: 'They matter most when you dive several days in a row.' },
+          { title: 'Surface time brings it down', text: 'By the most common rule, your CNS % halves every 90 minutes.' },
+        ],
+        aster: { title: 'Want to know nitrox better?', text: 'Find your course with a centre checked by our team.' },
+      },
+      trimix: {
+        metaTitle: 'Trimix and blending: {n} calculators',
+        metaDescription: 'Trimix composition, END, density, nitrox and trimix fills: {n} free calculators to build your mix and fill your tank.',
+        title: ['Build your mix,', 'then fill your tank.'],
+        lead: 'Choose your nitrox or trimix, then follow the steps on the gauge, the stick or the scale. The compressor gets its own calculator too.',
+        order: 'Your trimix dive, in order',
+        key: 'Trimix in three ideas',
+        facts: [
+          { title: 'Helium keeps a clear head', text: 'It replaces part of the nitrogen: less narcosis, and a lighter gas to breathe.' },
+          { title: 'Too lean for the surface', text: 'Some deep trimixes lack oxygen near the surface. You then need another gas to descend.' },
+          { title: 'Helium compresses differently', text: 'Real gas calculations account for it, so that your analysis comes out right.' },
+        ],
+        aster: { title: 'Want to go deeper?', text: 'Take a deep diving course with a centre checked by our team.' },
+      },
+      recycleur: {
+        metaTitle: 'Semi-closed rebreather: {n} calculators',
+        metaDescription: 'FiO2, metabolic consumption, sonic orifice and bailout: {n} free calculators to plan your semi-closed rebreather dive.',
+        title: ['Know your loop,', 'plan for failure.'],
+        lead: 'On a semi-closed unit, you do not breathe exactly what is in your tank. Work out your real oxygen, and the gas to get home if the unit stops.',
+        order: 'Your rebreather dive, in order',
+        key: 'Semi-closed in three ideas',
+        facts: [
+          { title: 'Your effort changes your gas', text: 'The harder you fin, the more oxygen you use, and the leaner the loop gets.' },
+          { title: 'Your orifice has a limit', text: 'Beyond a certain depth, its flow is no longer the one measured at the surface.' },
+          { title: 'Plan bailout for the worst case', text: 'A failure at the deepest point, at the end of the dive, while breathing fast.' },
+        ],
+        aster: { title: 'So, where will you dive?', text: 'Dives with centres checked by our team.' },
+      },
+    },
+  },
+  cards,
   catalog: {
     sub: 'The tools',
     title: 'Ask your question, open the tool',
@@ -228,10 +315,21 @@ const site = {
   },
   aster: {
     title: ['The numbers are in,', 'now go diving.'],
-    text: 'Aster is our booking site. Pick your experience with partner centres, from a first dive to a full course.',
-    points: ['100% refund if the centre cancels because of the weather', 'Charged only once confirmed', 'A team that answers 7 days a week'],
-    cta: 'Find my dive',
-    photoAlt: 'A coral reef covered in anthias',
+    text: 'Aster is our site for booking a dive. Pick your experience and your date, with a centre checked by our team.',
+    cta: 'See the experiences',
+    count: '{n} offers',
+    needs: {
+      explore: { title: 'Explore', text: 'Reefs, wrecks, night dives: choose to match your level.' },
+      baptism: { title: 'Get started', text: 'Your first dive, with an instructor by your side.' },
+      training: { title: 'Take a course', text: 'Levels, nitrox, deep diving: take the next step.' },
+    },
+    howTitle: 'How booking works',
+    how: [
+      { title: 'You pick your date', text: 'The price you see is the final price, fees included.' },
+      { title: 'The centre confirms', text: 'Your card is only charged at that point.' },
+      { title: 'You dive', text: 'The centre cancels because of the weather? You get a 100% refund.' },
+    ],
+    help: 'Not sure? The Aster team answers 7 days a week.',
     live: {
       title: 'Experiences you can book',
       pause: 'Stop scrolling',

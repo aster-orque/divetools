@@ -1,3 +1,5 @@
+import cards from './cards.fr'
+
 /** Textes de l'habillage du site : menu, accueil, page « Qui fait ces outils », suites des outils, pied de page.
  *  {orque} est remplacé par la marque « Orque. » (gras, point bleu) ; {n} par le nombre d'outils. */
 const site = {
@@ -159,6 +161,93 @@ const site = {
       },
     },
   },
+  /** Pages par famille (/outils/…). {n} est le nombre d'outils de la famille. */
+  family: {
+    crumb: 'Les outils',
+    count: '{n} outils',
+    nav: 'Familles d’outils',
+    give: 'Tu donnes',
+    get: 'Tu obtiens',
+    open: 'Ouvrir l’outil',
+    see: 'Voir la famille',
+    all: 'Toute la famille',
+    toolsTitle: 'Ce que tu peux calculer',
+    orderSub: 'Pas à pas',
+    keySub: 'À retenir',
+    pages: {
+      preparer: {
+        metaTitle: 'Préparer sa plongée : {n} outils gratuits',
+        metaDescription: 'Consommation, lestage, courants, froid, altitude : {n} calculateurs gratuits pour préparer ta plongée, avec l’explication de chaque résultat.',
+        title: ['Prépare ta plongée,', 'avant de te mouiller.'],
+        lead: 'Combien de gaz, combien de plomb, à quelle heure partir et quelle combinaison mettre. Règle tout ça au sec, il ne te reste qu’à profiter.',
+        order: 'Ta plongée loisir, dans l’ordre',
+        key: 'Trois choses qui changent ta plongée',
+        facts: [
+          { title: 'L’air part plus vite au fond', text: 'À 20 m, la pression est de 3 bar. Chaque inspiration prend trois fois plus d’air qu’en surface.' },
+          { title: 'Ton plomb dépend du bloc', text: 'Un bloc alu et un bloc acier ne flottent pas pareil. L’eau douce et la mer non plus.' },
+          { title: 'On a froid au palier', text: 'Tu ne bouges presque plus, et ton corps se refroidit plus vite qu’en palmant.' },
+        ],
+        aster: { title: 'Ta plongée est prête ? Réserve-la', text: 'Des explorations dans des centres vérifiés par notre équipe.' },
+      },
+      nitrox: {
+        metaTitle: 'Nitrox : {n} calculateurs gratuits',
+        metaDescription: 'MOD, best mix, PpO2, EAD, étiquette de bloc : {n} calculateurs nitrox gratuits pour choisir ton mélange et connaître ta profondeur max.',
+        title: ['Plonge au nitrox,', 'sans te tromper.'],
+        lead: 'Quel mélange choisir, jusqu’où descendre avec, quelle ligne lire dans ta table et quoi écrire sur ton bloc.',
+        order: 'Ta plongée nitrox, dans l’ordre',
+        key: 'Le nitrox en trois idées',
+        facts: [
+          { title: 'Plus d’oxygène, moins d’azote', text: 'À la même profondeur, ton corps se charge moins en azote qu’à l’air.' },
+          { title: 'Une profondeur à respecter', text: 'Trop d’oxygène sous pression devient toxique. Un Nx32 s’arrête à 33 m, pour une PpO2 de 1,4 bar.' },
+          { title: 'Un bloc, une analyse', text: 'Tu mesures toujours le mélange toi-même avant de plonger, et tu l’écris sur le bloc.' },
+        ],
+        aster: { title: 'Pas encore formé au nitrox ?', text: 'Passe ta spécialité dans un centre vérifié par notre équipe.' },
+      },
+      oxygene: {
+        metaTitle: 'Oxygène en plongée : CNS et OTU',
+        metaDescription: '% CNS, intervalle de surface, CNS résiduel et OTU : {n} calculateurs gratuits pour suivre ta dose d’oxygène en plongée nitrox ou trimix.',
+        title: ['Suis ton oxygène,', 'jour après jour.'],
+        lead: 'Le nitrox et les gaz de déco ajoutent de l’oxygène. Ces outils comptent ta dose sur une plongée, une journée ou une semaine.',
+        order: 'Ta journée de plongée, dans l’ordre',
+        key: 'L’oxygène en trois idées',
+        facts: [
+          { title: 'Le CNS, pour le système nerveux', text: 'Il monte avec la PpO2 et la durée. On conseille de rester sous 80 % de la limite.' },
+          { title: 'Les OTU, pour les poumons', text: 'Elles comptent surtout quand tu plonges plusieurs jours de suite.' },
+          { title: 'La surface fait redescendre', text: 'Selon la règle la plus répandue, ton % CNS est divisé par deux toutes les 90 minutes.' },
+        ],
+        aster: { title: 'Envie de mieux connaître le nitrox ?', text: 'Trouve ta formation dans un centre vérifié par notre équipe.' },
+      },
+      trimix: {
+        metaTitle: 'Trimix et gonflage : {n} calculateurs',
+        metaDescription: 'Composition du trimix, END, densité, gonflage nitrox et trimix : {n} calculateurs gratuits pour composer ton mélange et gonfler ton bloc.',
+        title: ['Compose ton mix,', 'puis gonfle ton bloc.'],
+        lead: 'Choisis ton nitrox ou ton trimix, puis suis les étapes au manomètre, au stick ou à la balance. Le compresseur a aussi son calcul.',
+        order: 'Ta plongée trimix, dans l’ordre',
+        key: 'Le trimix en trois idées',
+        facts: [
+          { title: 'L’hélium garde la tête claire', text: 'Il remplace une partie de l’azote : moins de narcose, et un gaz moins dense à respirer.' },
+          { title: 'Trop pauvre pour la surface', text: 'Certains trimix profonds manquent d’oxygène près de la surface. Il faut alors un autre gaz pour descendre.' },
+          { title: 'L’hélium se comprime autrement', text: 'Les calculs en gaz réels en tiennent compte, pour que l’analyse tombe juste.' },
+        ],
+        aster: { title: 'Envie d’aller plus profond ?', text: 'Forme-toi à la plongée profonde dans un centre vérifié par notre équipe.' },
+      },
+      recycleur: {
+        metaTitle: 'Recycleur semi-fermé : {n} calculateurs',
+        metaDescription: 'FiO2, consommation métabolique, buse sonique et bailout : {n} calculateurs gratuits pour préparer ta plongée en recycleur semi-fermé.',
+        title: ['Connais ta boucle,', 'et prévois la panne.'],
+        lead: 'En semi-fermé, tu ne respires pas exactement le gaz de ton bloc. Calcule ton oxygène réel, et le gaz pour rentrer si la machine s’arrête.',
+        order: 'Ta plongée en recycleur, dans l’ordre',
+        key: 'Le semi-fermé en trois idées',
+        facts: [
+          { title: 'Ton effort change ton gaz', text: 'Plus tu palmes, plus tu consommes d’oxygène, et plus la boucle s’appauvrit.' },
+          { title: 'Ta buse a une limite', text: 'Au-delà d’une certaine profondeur, son débit n’est plus celui mesuré en surface.' },
+          { title: 'Le bailout se calcule au pire', text: 'La panne au plus profond, en fin de plongée, avec une respiration rapide.' },
+        ],
+        aster: { title: 'Et maintenant, où plonger ?', text: 'Des explorations dans des centres vérifiés par notre équipe.' },
+      },
+    },
+  },
+  cards,
   catalog: {
     sub: 'Les outils',
     title: 'Pose ta question, ouvre l’outil',
@@ -229,10 +318,22 @@ const site = {
   },
   aster: {
     title: ['Tout est calculé,', 'il reste à plonger.'],
-    text: 'Aster, c’est notre site de réservation. Tu choisis ton expérience auprès de centres partenaires, du baptême à la formation.',
-    points: ['Remboursé à 100 % si le centre annule pour la météo', 'Débité seulement à la confirmation', 'Une équipe qui te répond 7j/7'],
-    cta: 'Trouver ma plongée',
-    photoAlt: 'Un récif de corail couvert d’anthias',
+    text: 'Aster, c’est notre site pour réserver une plongée. Tu choisis ton expérience et ta date, dans un centre vérifié par notre équipe.',
+    cta: 'Voir les expériences',
+    /** {n} : nombre d'offres en ligne sur Aster, lu en direct. */
+    count: '{n} offres',
+    needs: {
+      explore: { title: 'Explorer', text: 'Récifs, épaves, plongées de nuit : choisis selon ton niveau.' },
+      baptism: { title: 'Débuter', text: 'Ta première plongée, avec un moniteur à tes côtés.' },
+      training: { title: 'Se former', text: 'Niveaux, nitrox, plongée profonde : passe à la suite.' },
+    },
+    howTitle: 'Réserver, ça se passe comme ça',
+    how: [
+      { title: 'Tu choisis ta date', text: 'Le prix affiché est le prix final, frais inclus.' },
+      { title: 'Le centre confirme', text: 'Ta carte est débitée à ce moment, pas avant.' },
+      { title: 'Tu plonges', text: 'Le centre annule pour la météo ? Tu es remboursé à 100 %.' },
+    ],
+    help: 'Une hésitation ? L’équipe Aster te répond 7j/7.',
     live: {
       title: 'Des expériences à réserver',
       pause: 'Arrêter le défilement',

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Branded, Orque } from '@/components/Brand'
 import { ORQUE, PROJECT_LINKS, SOCIALS } from '@/lib/links'
-import { FAMILIES } from '@/lib/tools'
+import { FAMILIES, familyHref } from '@/lib/tools'
 import type fr from '@/i18n/dictionaries/fr'
 
 export default function Footer({ locale, site }: { locale: string; site: (typeof fr)['site'] }) {
@@ -25,7 +25,7 @@ export default function Footer({ locale, site }: { locale: string; site: (typeof
           </div>
           <nav aria-label={t.tools}>
             <p className={head}>{t.tools}</p>
-            <ul className="mt-3">{FAMILIES.map((f) => <li key={f.id}><Link href={`/${locale}#${f.id}`} className={link}>{site.families[f.id].name}</Link></li>)}</ul>
+            <ul className="mt-3">{FAMILIES.map((f) => <li key={f.id}><Link href={familyHref(locale, f.id)} className={link}>{site.families[f.id].name}</Link></li>)}</ul>
           </nav>
           <nav aria-label={t.projects.replace('{orque}', 'Orque')}>
             <p className={head}><Branded text={t.projects} /></p>

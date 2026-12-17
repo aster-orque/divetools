@@ -16,6 +16,10 @@ export const FAMILIES = [
 export type FamilyId = (typeof FAMILIES)[number]['id']
 export type ToolId = (typeof FAMILIES)[number]['tools'][number]
 
+/** Page de chaque famille : /fr/outils/<adresse>. */
+export const FAMILY_SLUGS: Record<FamilyId, string> = { preparer: 'preparer-sa-plongee', nitrox: 'nitrox', oxygene: 'oxygene', trimix: 'trimix-gonflage', recycleur: 'recycleur' }
+export const familyHref = (locale: string, id: FamilyId) => `/${locale}/outils/${FAMILY_SLUGS[id]}`
+
 export const TOOL_IDS: ToolId[] = FAMILIES.flatMap((f) => [...f.tools])
 
 export function familyOf(id: ToolId): FamilyId {
@@ -67,6 +71,9 @@ export const PATHS = [
 ] as const satisfies readonly { id: string; steps: readonly ToolId[] }[]
 
 export type PathId = (typeof PATHS)[number]['id']
+
+/** Parcours montré sur la page de chaque famille. */
+export const FAMILY_PATH: Record<FamilyId, PathId> = { preparer: 'loisir', nitrox: 'nitrox', oxygene: 'successive', trimix: 'trimix', recycleur: 'recycleur' }
 
 export const POPULAR: ToolId[] = ['nitrox', 'consommation', 'mod', 'lestage', 'gas-blender']
 

@@ -7,10 +7,10 @@ import ToolIcon from '@/components/ToolIcon'
 import type { FamilyId, ToolId } from '@/lib/tools'
 import { useTabs } from './useTabs'
 
-export type FamilyView = { id: FamilyId; name: string; text: string; tools: { id: ToolId; href: string; short: string; question: string }[] }
+export type FamilyView = { id: FamilyId; href: string; name: string; text: string; tools: { id: ToolId; href: string; short: string; question: string; does: string }[] }
 
 /** Tous les outils, une famille à la fois : la photo change avec l'onglet, chaque outil est une question. */
-export default function Explorer({ families, label }: { families: FamilyView[]; label: string }) {
+export default function Explorer({ families, label, see }: { families: FamilyView[]; label: string; see: string }) {
   const id = useId()
   const { current, setCurrent, tab } = useTabs(families.map((f) => f.id))
 
@@ -45,16 +45,18 @@ export default function Explorer({ families, label }: { families: FamilyView[]; 
               <div className="relative p-6 text-white sm:p-8">
                 <h3 className="text-[26px] font-extrabold leading-tight tracking-tight sm:text-[34px]">{f.name}</h3>
                 <p className="mt-2 max-w-[38ch] text-[15px] font-medium leading-relaxed sm:text-base">{f.text}</p>
+                <Link href={f.href} className="press mt-5 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-[15px] font-bold text-primary-600 hover:bg-primary-50">{see}<span className="sr-only"> {f.name}</span></Link>
               </div>
             </div>
             <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2">
               {f.tools.map((x, i) => (
                 <li key={x.id} className="panel-card" style={{ '--i': i } as React.CSSProperties}>
-                  <Link href={x.href} className="press group flex h-full items-center gap-4 rounded-2xl border border-gray-200 p-4 hover:border-primary sm:p-5">
+                  <Link href={x.href} className="press group flex h-full items-start gap-4 rounded-2xl border border-gray-200 p-4 hover:border-primary sm:p-5">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-white"><ToolIcon id={x.id} /></span>
                     <span className="min-w-0">
                       <span className="block text-base font-extrabold leading-snug text-black sm:text-[17px]">{x.question}</span>
-                      <span className="mt-0.5 block text-sm font-semibold text-primary-600">{x.short}</span>
+                      <span className="mt-0.5 block text-sm font-bold text-primary-600">{x.short}</span>
+                      <span className="mt-1.5 block text-sm font-medium leading-snug text-gray-600 sm:text-[15px]">{x.does}</span>
                     </span>
                   </Link>
                 </li>
