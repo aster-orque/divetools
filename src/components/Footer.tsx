@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Branded, Orque } from '@/components/Brand'
-import { PROJECT_LINKS, SOCIALS } from '@/lib/links'
+import { ORQUE, PROJECT_LINKS, SOCIALS } from '@/lib/links'
 import { FAMILIES } from '@/lib/tools'
 import type fr from '@/i18n/dictionaries/fr'
 
@@ -15,7 +15,7 @@ export default function Footer({ locale, site }: { locale: string; site: (typeof
           <div>
             <Link href={`/${locale}`} className="text-[28px] leading-none tracking-tight"><Orque /> <span className="text-lg font-semibold tracking-normal text-gray-600">Tools</span></Link>
             <p className="mt-4 max-w-xs text-[15px] font-medium leading-relaxed text-gray-600">{t.tagline}</p>
-            <div className="-ml-1 mt-4 flex gap-2">
+            <div className="-ml-1 mt-4 flex flex-wrap gap-2">
               {SOCIALS.map((s) => (
                 <a key={s.name} href={s.href} aria-label={s.name} className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 text-black transition-colors hover:border-primary hover:text-primary">
                   <svg aria-hidden className="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d={s.path} /></svg>
@@ -29,7 +29,9 @@ export default function Footer({ locale, site }: { locale: string; site: (typeof
           </nav>
           <nav aria-label={t.projects.replace('{orque}', 'Orque')}>
             <p className={head}><Branded text={t.projects} /></p>
-            <ul className="mt-3">{site.projects.items.map((p) => <li key={p.id}><a href={PROJECT_LINKS[p.id](locale)} className={link}>{p.title}</a></li>)}</ul>
+            <ul className="mt-3">{site.projects.items.map((p) => <li key={p.id}><a href={PROJECT_LINKS[p.id](locale)} className={link}>{p.title}</a></li>)}
+              <li><a href={ORQUE} className={link}>{t.site}</a></li>
+            </ul>
           </nav>
           <nav aria-label={t.more}>
             <p className={head}>{t.more}</p>

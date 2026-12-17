@@ -1,6 +1,7 @@
 /** Habillage commun des pages outil : en-tête (famille, titre) et suite (outils voisins, auteur, rappel de sécurité). */
 import Image from 'next/image'
 import Link from 'next/link'
+import { AsterCard } from '@/components/Aster'
 import { Branded } from '@/components/Brand'
 import ToolIcon from '@/components/ToolIcon'
 import { familyOf, NEXT, toolItems, type ToolId } from '@/lib/tools'
@@ -49,6 +50,7 @@ export function ToolOutro({ id, dict, locale }: { id: ToolId; dict: Dict; locale
           )
         })}
       </ul>
+      <AsterCard t={dict.site.aster} locale={locale} family={familyOf(id)} />
       <div className="mt-8 flex items-center gap-4">
         <Image src="/photos/maxime-portrait.png" alt="" width={56} height={56} className="h-14 w-14 shrink-0" />
         <p className="text-sm font-medium leading-relaxed text-gray-600">

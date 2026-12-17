@@ -6,9 +6,12 @@ import ToolIcon from '@/components/ToolIcon'
 import ToolSearch from '@/components/ToolSearch'
 import DepthScrubber from '@/components/home/DepthScrubber'
 import Paths from '@/components/home/Paths'
+import Showcase from '@/components/home/Showcase'
+import Team from '@/components/Team'
+import { AsterBand } from '@/components/Aster'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates } from '@/i18n/config'
-import { INSTAGRAM, PROJECT_LINKS } from '@/lib/links'
+import { PROJECT_LINKS } from '@/lib/links'
 import { mod, modRaw, pMax } from '@/lib/mod/engine'
 import { FAMILIES, PATHS, POPULAR, TOOL_IDS, toolItems } from '@/lib/tools'
 
@@ -22,7 +25,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
 }
 
-const primaryBtn = 'inline-flex min-h-[52px] items-center justify-center rounded-full bg-primary px-7 text-base font-bold text-white transition-colors hover:bg-primary-600'
 const outlineBtn = 'inline-flex min-h-[52px] items-center justify-center rounded-full border-[1.5px] border-primary bg-white px-7 text-base font-bold text-primary-600 transition-colors hover:bg-primary-50'
 const wrap = 'mx-auto max-w-[1240px] px-4 sm:px-6'
 
@@ -35,6 +37,8 @@ function Head({ sub, title, text, id }: { sub: string; title: string; text?: str
     </div>
   )
 }
+
+const PROJECT_PHOTOS: Record<string, string> = { aster: 's-recif', blog: 'i-tortue', narcose: 'lbx-img', youtube: 's-manta', shop: 'i-clown', instagram: 'i-recif' }
 
 const FACT_ICONS = [
   <path key="0" d="M4 12.500 9.500 18 20 6.500" />,
@@ -119,6 +123,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="mt-7"><Paths paths={paths} label={t.paths.tabs} /></div>
       </section>
 
+      {/* ── Quatre outils avec un vrai résultat ── */}
+      <section aria-labelledby="t-vitrine" className={`${wrap} pb-16 lg:pb-24`}>
+        <Head id="t-vitrine" sub={t.showcase.sub} title={t.showcase.title} text={t.showcase.text} />
+        <div className="mt-8"><Showcase t={t.showcase} tools={tools} locale={locale} /></div>
+      </section>
+
       {/* ── Les cinq familles ── */}
       <section id="outils" aria-labelledby="t-outils" className={`${wrap} scroll-mt-20 pb-16 lg:pb-24`}>
         <Head id="t-outils" sub={t.catalog.sub} title={num(t.catalog.title)} text={t.catalog.text} />
@@ -149,6 +159,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
       </section>
+
+      {/* ── Aster ── */}
+      <section aria-labelledby="t-aster" className={`${wrap} pb-16 lg:pb-24`}><AsterBand t={t.aster} locale={locale} /></section>
 
       {/* ── Pourquoi t'y fier : un calcul posé, puis les preuves ── */}
       <section aria-labelledby="t-confiance" className={`${wrap} pb-16 lg:pb-24`}>
@@ -187,25 +200,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* ── Maxime ── */}
-      <section aria-labelledby="t-maxime" className={`${wrap} pb-16 lg:pb-24`}>
-        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-          <Image src="/photos/maxime-portrait.png" alt={t.maxime.portraitAlt} width={500} height={500} sizes="(max-width: 1024px) 260px, 420px" className="w-[220px] sm:w-[280px] lg:mx-auto lg:w-full lg:max-w-[420px]" />
+      {/* ── L'équipe ── */}
+      <section aria-labelledby="t-equipe" className={`${wrap} pb-16 lg:pb-24`}>
+        <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2 lg:items-end">
           <div>
-            <p className="text-lg font-bold text-primary-600">{t.maxime.sub}</p>
-            <h2 id="t-maxime" className="h2 mt-1">{t.maxime.title.map((l) => <span key={l} className="block">{l}</span>)}</h2>
-            {t.maxime.text.map((p) => <p key={p} className="mt-4 text-base font-medium leading-relaxed text-gray-600 sm:text-[17px]"><Branded text={p} /></p>)}
-            <ul className="mt-6 grid gap-x-8 border-t border-gray-200 min-[430px]:grid-cols-2">
-              {t.maxime.creds.map((c) => (
-                <li key={c.title} className="border-b border-gray-200 py-3.5"><span className="block text-base font-extrabold text-black">{c.title}</span><span className="block text-sm font-medium text-gray-600">{c.text}</span></li>
-              ))}
-            </ul>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href={`/${locale}/a-propos`} className={primaryBtn}>{t.maxime.more}</Link>
-              <a href={INSTAGRAM} className={outlineBtn}>{t.maxime.instagram}</a>
-            </div>
+            <p className="text-lg font-bold text-primary-600">{t.team.sub}</p>
+            <h2 id="t-equipe" className="h2 mt-1">{t.team.title.map((l) => <span key={l} className="block"><Branded text={l} /></span>)}</h2>
           </div>
+          <p className="text-base font-medium leading-relaxed text-gray-600 sm:text-[17px]"><Branded text={t.team.text} /></p>
         </div>
+        <div className="mt-10"><Team t={t.team} /></div>
+        <div className="mt-10"><Link href={`/${locale}/a-propos`} className={outlineBtn}>{t.team.more}</Link></div>
       </section>
 
       {/* ── FAQ ── */}
@@ -224,15 +229,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* ── Les autres projets ── */}
+      {/* ── L'écosystème Orque ── */}
       <section aria-labelledby="t-projets" className={`${wrap} pb-16 lg:pb-24`}>
-        <h2 id="t-projets" className="text-2xl font-extrabold tracking-tight text-black sm:text-[28px]"><Branded text={t.projects.title} /></h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <p className="text-lg font-bold text-primary-600">{t.projects.sub}</p>
+        <h2 id="t-projets" className="h2 mt-1"><Branded text={t.projects.title} /></h2>
+        <p className="mt-3 max-w-2xl text-base font-medium leading-relaxed text-gray-600 sm:text-[17px]">{t.projects.text}</p>
+        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10">
           {t.projects.items.map((p) => (
             <li key={p.id}>
-              <a href={PROJECT_LINKS[p.id](locale)} className="flex h-full items-center gap-4 rounded-2xl border border-gray-200 p-4 transition-colors hover:border-primary">
-                <ProjectMark id={p.id} />
-                <span><span className="block text-[17px] font-extrabold text-black">{p.title}</span><span className="block text-sm font-medium leading-snug text-gray-600">{p.text}</span></span>
+              <a href={PROJECT_LINKS[p.id](locale)} className="group block">
+                <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/9]"><Image src={`/photos/${PROJECT_PHOTOS[p.id]}.jpg`} alt="" fill sizes="(max-width: 1024px) 46vw, 390px" className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]" /></span>
+                <span className="mt-3.5 block text-lg font-extrabold leading-snug text-black transition-colors group-hover:text-primary sm:text-xl">{p.title}</span>
+                <span className="mt-0.5 block text-sm font-medium leading-snug text-gray-600 sm:text-[15px]">{p.text}</span>
               </a>
             </li>
           ))}
@@ -240,12 +248,4 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
     </>
   )
-}
-
-function ProjectMark({ id }: { id: string }) {
-  const box = 'flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white'
-  if (id === 'aster') return <span className={box}><Image src="/photos/logo-aster.png" alt="" width={46} height={18} /></span>
-  if (id === 'narcose') return <span className={box}><Image src="/photos/narcose.jpg" alt="" width={56} height={56} /></span>
-  if (id === 'youtube') return <span className={box}><svg aria-hidden viewBox="0 0 24 24" className="h-8 w-8"><rect x="1.500" y="5" width="21" height="14" rx="4" fill="#f00" /><path d="m10 9 5 3-5 3z" fill="#fff" /></svg></span>
-  return <span className={`${box} text-2xl font-extrabold text-black`}>O<span className="text-primary">.</span></span>
 }

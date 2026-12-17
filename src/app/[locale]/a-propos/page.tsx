@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Branded } from '@/components/Brand'
+import Team from '@/components/Team'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates, socialMeta } from '@/i18n/config'
 import { CONTACT, SOCIALS } from '@/lib/links'
@@ -68,7 +69,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       <section className={`${wrap} grid gap-8 pb-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:pb-24`}>
-        <Image src="/photos/maxime-portrait.png" alt={dict.site.maxime.portraitAlt} width={500} height={500} sizes="340px" className="w-[200px] lg:w-full lg:max-w-[340px]" />
+        <ul className="order-2 grid content-start border-t border-gray-200 min-[430px]:grid-cols-2 min-[430px]:gap-x-8 lg:order-none lg:grid-cols-1">
+          {t.creds.map((c) => <li key={c.title} className="border-b border-gray-200 py-4"><span className="block text-lg font-extrabold leading-snug text-black">{c.title}</span><span className="block text-[15px] font-medium text-gray-600">{c.text}</span></li>)}
+        </ul>
         <div>
           <p className={sub}>{t.storySub}</p>
           <h2 className="h2 mt-1">{t.storyTitle}</h2>
@@ -77,15 +80,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <a href="https://blog.orque.co" className="inline-flex min-h-[52px] items-center rounded-full bg-primary px-7 text-base font-bold text-white transition-colors hover:bg-primary-600">{t.blog}</a>
             <a href={CONTACT} className="inline-flex min-h-[52px] items-center rounded-full border-[1.5px] border-primary px-7 text-base font-bold text-primary-600 transition-colors hover:bg-primary-50">{t.contact}</a>
           </div>
-          <div className="mt-10 flex max-w-[68ch] items-start gap-4 border-t border-gray-200 pt-8 sm:items-center sm:gap-6">
-            <Image src="/photos/etienne-portrait.png" alt={t.partner.alt} width={500} height={500} sizes="112px" className="w-20 shrink-0 sm:w-28" />
-            <div>
-              <h3 className="text-xl font-extrabold leading-snug text-black">{t.partner.title}</h3>
-              <p className="text-base font-bold text-primary-600">{t.partner.role}</p>
-              <p className="mt-1.5 text-[15px] font-medium leading-relaxed text-gray-600 sm:text-base">{t.partner.text}</p>
-            </div>
-          </div>
         </div>
+      </section>
+
+      <section id="equipe" className={`${wrap} scroll-mt-24 pb-16 lg:pb-24`}>
+        <p className={sub}>{dict.site.team.sub}</p>
+        <h2 className="h2 mt-1">{dict.site.team.title.map((l) => <span key={l} className="block"><Branded text={l} /></span>)}</h2>
+        <div className="mt-9"><Team t={dict.site.team} /></div>
       </section>
 
       <section id="methode" className={`${wrap} scroll-mt-24 pb-16 lg:pb-24`}>
