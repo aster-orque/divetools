@@ -29,7 +29,7 @@ function calcMOD(fo2Frac: number, ppo2: number) {
 }
 
 function calcEAD(fo2Frac: number, depth: number) {
-  return Math.max(0, ((fo2Frac / 0.21) * (depth + 10)) - 10)
+  return Math.max(0, (((1 - fo2Frac) / 0.79) * (depth + 10)) - 10)
 }
 
 function calcPO2(fo2Frac: number, depth: number) {

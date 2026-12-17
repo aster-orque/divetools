@@ -733,7 +733,7 @@ const dict = {
       {
         title: "Qu'est-ce que l'EAD (profondeur air équivalente) ?",
         content:
-          "L'EAD (Equivalent Air Depth) est la profondeur sur air qui provoquerait la même narcose et la même charge en azote qu'une plongée nitrox à une profondeur donnée. Plus votre FO\u2082 est élevée, plus l'EAD est réduite — ce qui allonge les temps de non-décompression. Formule : EAD = ((FO\u2082 / 0,21) \u00d7 (P + 10)) \u2212 10.",
+          "L'EAD (Equivalent Air Depth) est la profondeur sur air qui provoquerait la même narcose et la même charge en azote qu'une plongée nitrox à une profondeur donnée. Plus votre FO\u2082 est élevée, plus l'EAD est réduite — ce qui allonge les temps de non-décompression. Formule : EAD = ((1 \u2212 FO\u2082) / 0,79) \u00d7 (P + 10) \u2212 10.",
       },
       {
         title: 'Toxicité O\u2082 et table NOAA : comprendre le % CNS',

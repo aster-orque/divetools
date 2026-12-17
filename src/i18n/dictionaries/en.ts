@@ -727,7 +727,7 @@ const dict = {
       {
         title: 'What is EAD (Equivalent Air Depth)?',
         content:
-          'EAD (Equivalent Air Depth) is the depth on air that would produce the same narcosis and nitrogen loading as a nitrox dive at a given depth. The higher your FO\u2082, the lower the EAD \u2014 which extends no-decompression limits. Formula: EAD = ((FO\u2082 / 0.21) \u00d7 (P + 10)) \u2212 10.',
+          'EAD (Equivalent Air Depth) is the depth on air that would produce the same narcosis and nitrogen loading as a nitrox dive at a given depth. The higher your FO\u2082, the lower the EAD \u2014 which extends no-decompression limits. Formula: EAD = ((1 \u2212 FO\u2082) / 0.79) \u00d7 (P + 10) \u2212 10.',
       },
       {
         title: 'O\u2082 toxicity and the NOAA table: understanding CNS %',
