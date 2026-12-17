@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import NitrogenSaturation from '@/components/NitrogenSaturation'
 import DisclaimerModal from '@/components/DisclaimerModal'
+import { ToolHeader, ToolOutro } from '@/components/ToolFrame'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates, socialMeta } from '@/i18n/config'
 
@@ -89,25 +90,7 @@ export default async function NitrogenSaturationPage({
       <DisclaimerModal labels={dict.disclaimer} />
       {/* max-w-3xl : une colonne, comme le modèle (graphique pensé d'abord pour le mobile). */}
       <div className="mx-auto max-w-3xl px-4 py-6 md:px-6 md:py-14">
-        {/* ── Breadcrumb + header ──────────────────────────────────── */}
-        <div className="mb-5 md:mb-10">
-          <div className="mb-2 flex items-center gap-2 text-sm text-gray-400 md:mb-3">
-            <a href={`/${locale}`} className="transition-colors hover:text-primary">
-              {t.breadcrumbHome}
-            </a>
-            <span className="text-gray-300">/</span>
-            <span className="text-gray-700">{t.breadcrumbCurrent}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-base font-semibold text-primary md:h-11 md:w-11">
-              N₂
-            </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-black md:text-4xl">{t.title}</h1>
-          </div>
-          <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-gray-500 md:mt-3 md:text-base">
-            {t.subtitle}
-          </p>
-        </div>
+        <ToolHeader id="saturation-azote" dict={dict} locale={locale} title={dict.saturation.title} subtitle={dict.saturation.subtitle} />
 
         {/* ── Outil ──────────────────────────────────────────────── */}
         <NitrogenSaturation labels={t} locale={locale} />
@@ -156,6 +139,7 @@ export default async function NitrogenSaturationPage({
           </div>
         </details>
       </div>
+      <ToolOutro id="saturation-azote" dict={dict} locale={locale} />
     </>
   )
 }

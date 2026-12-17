@@ -22,7 +22,7 @@ export default async function TrimixDoubleStickPage({ params }: { params: Promis
   const dict = await getDictionary(locale as Locale)
   const t = dict.txstick2
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="trimix-stick-double" icon="He">
+    <ToolPage t={t} dict={dict} locale={locale} slug="trimix-stick-double">
       <TrimixDoubleStickCalculator labels={t} />
     </ToolPage>
   )

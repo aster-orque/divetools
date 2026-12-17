@@ -1,9 +1,14 @@
 import type { Metadata } from 'next'
+import { Poppins } from 'next/font/google'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, LOCALES, BASE_URL, getAlternates } from '@/i18n/config'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { toolItems } from '@/lib/tools'
 import '../globals.css'
+
+/* Servie par notre domaine (pas d'appel à Google Fonts chez le visiteur). */
+const poppins = Poppins({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700', '800'], variable: '--font-poppins', display: 'swap' })
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }))
@@ -25,7 +30,7 @@ export async function generateMetadata({
     },
     description: dict.metadata.home.description,
     keywords: ['plongée', 'nitrox', 'calculateur plongée', 'outils plongeur', 'MOD nitrox'],
-    authors: [{ name: 'Orque', url: 'https://orque.co' }],
+    authors: [{ name: 'Maxime Hiblot', url: `${BASE_URL}/${locale}/a-propos` }],
     creator: 'Orque',
     openGraph: {
       type: 'website',
@@ -68,7 +73,7 @@ export default async function RootLayout({
   const dict = await getDictionary(locale as Locale)
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={poppins.variable}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
@@ -78,17 +83,12 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://www.asterdive.com" />
         <link rel="dns-prefetch" href="https://blog.orque.co" />
         <link rel="dns-prefetch" href="https://imagedelivery.net" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-black">
-        <Navbar locale={locale} labels={dict.nav} />
-        <main className="flex-1">{children}</main>
-        <Footer locale={locale} labels={dict.footer} />
+        <a href="#contenu" className="sr-only z-[110] rounded-full bg-primary px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3">{dict.site.nav.skip}</a>
+        <Navbar locale={locale} labels={dict.site.nav} search={dict.site.search} tools={toolItems(dict, locale)} families={dict.site.families} />
+        <main id="contenu" tabIndex={-1} className="flex-1 outline-none">{children}</main>
+        <Footer locale={locale} site={dict.site} />
       </body>
     </html>
   )

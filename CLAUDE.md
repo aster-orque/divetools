@@ -9,24 +9,32 @@ Aucune dépendance runtime en dehors de next/react : on n'en ajoute pas sans dem
 
 ```
 src/
-  middleware.ts                 # redirige / → /fr et /slug → /fr/slug (liste KNOWN_PAGES)
+  middleware.ts                 # redirige / → /fr et /slug → /fr/slug (pages connues lues dans lib/tools.ts)
   i18n/
     config.ts                   # LOCALES ['fr','en'], BASE_URL, getAlternates(path)
     get-dictionary.ts
-    dictionaries/fr.ts, en.ts   # TOUS les textes visibles, mêmes clés dans les deux langues
+    dictionaries/fr.ts, en.ts   # textes des outils, mêmes clés dans les deux langues
+    dictionaries/site.fr.ts, site.en.ts # textes du site : accueil, navigation, à propos, pied de page
+  lib/
+    tools.ts                    # REGISTRE UNIQUE des outils : familles, « Et ensuite ? », parcours, outils populaires
+    links.ts                    # liens vers les autres projets et réseaux
+    <slug>/engine.ts            # moteur de calcul de l'outil
   app/
     sitemap.ts, robots.ts
     globals.css                 # variables couleur, slider, focus, .transition-lift / .hover-lift
     [locale]/
-      layout.tsx                # <html>, metadata globale, Navbar, Footer, polices Poppins + JetBrains Mono
-      page.tsx                  # accueil : TOOLS_CONFIG (clé = id) + dict.home.tools
+      layout.tsx                # <html>, metadata globale, Navbar, Footer, police Poppins (next/font)
+      page.tsx                  # accueil : recherche, échelle de profondeur, parcours, familles, confiance, Maxime, FAQ
+      a-propos/page.tsx         # qui fait les outils, #methode, #sources, #limites
       nitrox/page.tsx           # page outil de référence
       convertisseur/page.tsx    # page outil de référence (la plus récente, à copier)
   components/
     NitroxCalculator.tsx        # composant client de l'outil
     PressureConverter.tsx       # composant client de l'outil (StatCard, NumInput, onglets…)
     DisclaimerModal.tsx         # avertissement sécurité, à mettre sur chaque page outil
-    Navbar.tsx, Footer.tsx
+    Navbar.tsx, Footer.tsx, ToolSearch.tsx, ToolIcon.tsx, Brand.tsx
+    ToolFrame.tsx               # ToolHeader et ToolOutro, en haut et en bas de chaque page outil
+    home/DepthScrubber.tsx, home/Paths.tsx
 public/
   og-<slug>.png                 # image Open Graph 1200×630 par outil
 ```
@@ -43,11 +51,12 @@ Un outil `<slug>` (slug en français, minuscules, tirets : `gas-blender`, `conso
    fil d'Ariane, h1, composant, sections SEO).
 3. `src/i18n/dictionaries/fr.ts` et `en.ts` : `metadata.<clé>`, bloc `<clé>` de l'outil,
    entrée dans `home.tools` (avec `id`), entrée dans `nav.links`.
-4. `src/app/[locale]/page.tsx` : entrée dans `TOOLS_CONFIG` (même `id`).
-5. `src/components/Navbar.tsx` : entrée `id → slug` dans `SLUGS`, avec le même `id` que dans `nav.links`.
-6. `src/middleware.ts` : slug dans `KNOWN_PAGES`.
-7. `src/app/sitemap.ts` : URLs fr et en avec alternates.
-8. `public/og-<slug>.png` (1200×630).
+4. `src/lib/tools.ts` : le slug dans sa famille (`FAMILIES`) et ses trois outils suivants (`NEXT`).
+   L'accueil, le menu, la recherche, le middleware et le sitemap suivent tout seuls
+   (ceci remplace les étapes `TOOLS_CONFIG`, `SLUGS`, `KNOWN_PAGES` citées dans `.claude/agents/`).
+5. `src/components/ToolIcon.tsx` : une icône au trait pour le slug (pas d'emoji).
+6. `site.fr.ts` et `site.en.ts` : des mots de recherche dans les alias si besoin.
+7. `public/og-<slug>.png` (1200×630).
 
 ## Règles SEO (à respecter pour chaque outil)
 

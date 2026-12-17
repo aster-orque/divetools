@@ -1,12 +1,14 @@
+import site from './site.en'
+
 const dict = {
   metadata: {
     home: {
       title: 'Orque Tools — Free Calculators for Divers',
       description:
-        'Free calculators for scuba divers: Nitrox (MOD, EAD, CNS), decompression, buoyancy. Accurate, free, no sign-up required.',
+        '30 free scuba calculators: nitrox, MOD, air consumption, weighting, CNS, trimix and rebreather. Formulas explained, no sign-up needed.',
       ogTitle: 'Orque Tools — Free Calculators for Divers',
       ogDescription:
-        'Free calculators for scuba divers: Nitrox, decompression, buoyancy and more.',
+        '30 free scuba calculators: nitrox, MOD, air consumption, weighting, CNS, trimix and rebreather. Formulas explained, no sign-up needed.',
     },
     convertisseur: {
       title: 'Pressure & Depth Converter: Bar, PSI, Feet',
@@ -387,16 +389,6 @@ const dict = {
     },
   },
   home: {
-    badge: 'Free \u00b7 No sign-up',
-    heroTitle: 'The diver\u2019s toolkit',
-    heroSubtitle:
-      'Nitrox calculations, deco planning, buoyancy \u2014 everything you need on the boat or at the fill station.',
-    heroCta: 'Try the Nitrox calculator',
-    allTools: 'All tools',
-    available: 'available',
-    coming: 'coming soon',
-    openTool: 'Open tool',
-    soon: 'Coming soon',
     tools: [
       {
         id: 'nitrox',
@@ -633,42 +625,14 @@ const dict = {
           'Play a dive and watch nitrogen enter your body at depth, then leave as you ascend. Bühlmann model.',
         keywords: ['nitrogen', 'off-gassing', 'Bühlmann', '12 m'],
       },
-      {
-        id: 'decompression',
-        tag: 'Decompression',
-        title: 'Decompression Planner',
-        description:
-          'Deco stops, ascent time, optimised dive profile.',
-        keywords: ['deco stops', 'GF', 'B\u00fchlmann'],
-      },
-      {
-        id: 'volumes',
-        tag: 'Volumes & Pressure',
-        title: 'Volume & Pressure Converter',
-        description:
-          'Bar, PSI, litres, cu.ft \u2014 every dive conversion you need.',
-        keywords: ['bar', 'psi', 'tank volume'],
-      },
-      {
-        id: 'devis',
-        tag: 'Quotes',
-        title: 'Quote Generator',
-        description:
-          'Create and send professional quotes in seconds. Perfect at dive shows or in the shop to build a live quote with your centre\u2019s details.',
-        keywords: ['quote', 'dive show', 'centre', 'invoicing'],
-      },
     ],
-    asterSubtitle: 'Book your dives on',
-    asterDescription:
-      'The marketplace for dive experiences. Find and book the best outings with certified centres worldwide.',
-    asterCta: 'Discover Aster',
   },
   nitrox: {
     breadcrumbHome: 'Tools',
     breadcrumbCurrent: 'Nitrox',
     title: 'Nitrox Calculator',
     subtitle:
-      'MOD, EAD, best mix and O\u2082 toxicity \u2014 real-time calculations to plan your nitrox dives safely.',
+      'MOD, EAD, best mix and O\u2082 toxicity: set your gas and depth, the results follow.',
     tabs: {
       calc: 'Calculator',
       bestmix: 'Best Mix',
@@ -6485,87 +6449,42 @@ const dict = {
     accept: 'I understand',
     sessionNote: 'This message is displayed once per session.',
   },
+  /** Nom court de chaque outil (menu, recherche, suites). */
   nav: {
     links: [
-      { id: 'nitrox', label: 'Nitrox calculator', live: true, group: 'nitrox' },
-      { id: 'mod', label: 'MOD', live: true, group: 'nitrox' },
-      { id: 'ppo2', label: 'PpO2', live: true, group: 'nitrox' },
-      { id: 'ead', label: 'EAD', live: true, group: 'nitrox' },
-      { id: 'best-mix', label: 'Best mix', live: true, group: 'nitrox' },
-      { id: 'cns', label: 'CNS %', live: true, group: 'nitrox' },
-      { id: 'cns-intervalle', label: 'CNS interval', live: true, group: 'nitrox' },
-      { id: 'cns-reduction', label: 'CNS reduction', live: true, group: 'nitrox' },
-      { id: 'otu', label: 'OTU', live: true, group: 'nitrox' },
-      { id: 'etiquette-nitrox', label: 'Nitrox label', live: true, group: 'nitrox' },
-      { id: 'end', label: 'END', live: true, group: 'trimix' },
-      { id: 'trimix-composition', label: 'Trimix blend', live: true, group: 'trimix' },
-      { id: 'trimix-pp', label: 'Partial pressure', live: true, group: 'trimix' },
-      { id: 'trimix-stick', label: 'Nitrox stick trimix', live: true, group: 'trimix' },
-      { id: 'trimix-stick-double', label: 'Double stick trimix', live: true, group: 'trimix' },
-      { id: 'trimix-masse', label: 'Trimix by weight', live: true, group: 'trimix' },
-      { id: 'scr-fio2', label: 'SCR rebreather FiO2', live: true, group: 'recycleur' },
-      { id: 'scr-metabolique', label: 'SCR O2 use (VO2)', live: true, group: 'recycleur' },
-      { id: 'buse-sonique', label: 'Sonic orifice', live: true, group: 'recycleur' },
-      { id: 'bailout', label: 'Bailout', live: true, group: 'recycleur' },
-      { id: 'convertisseur', label: 'Converter', live: true },
-      { id: 'planif', label: 'Dive planner', live: true, group: 'conditions' },
-      { id: 'consommation', label: 'Air consumption', live: true, group: 'conditions' },
-      { id: 'lestage', label: 'Weighting', live: true, group: 'conditions' },
-      { id: 'courants', label: 'Tidal currents', live: true, group: 'conditions' },
-      { id: 'bilan-thermique', label: 'Heat balance', live: true, group: 'conditions' },
-      { id: 'plongee-altitude', label: 'Altitude diving', live: true, group: 'conditions' },
-      { id: 'gas-blender', label: 'Gas blender', live: true, group: 'gonflage' },
-      { id: 'compresseur', label: 'Compressor', live: true, group: 'gonflage' },
-      { id: 'saturation-azote', label: 'N₂ saturation', live: true },
-      { id: 'decompression', label: 'Decompression', live: false },
-      { id: 'devis', label: 'Quotes', live: false },
+      { id: 'nitrox', label: 'Nitrox calculator' },
+      { id: 'mod', label: 'MOD' },
+      { id: 'ppo2', label: 'PpO2' },
+      { id: 'ead', label: 'EAD' },
+      { id: 'best-mix', label: 'Best mix' },
+      { id: 'cns', label: 'CNS %' },
+      { id: 'cns-intervalle', label: 'CNS interval' },
+      { id: 'cns-reduction', label: 'CNS reduction' },
+      { id: 'otu', label: 'OTU' },
+      { id: 'etiquette-nitrox', label: 'Nitrox label' },
+      { id: 'end', label: 'END' },
+      { id: 'trimix-composition', label: 'Trimix blend' },
+      { id: 'trimix-pp', label: 'Partial pressure' },
+      { id: 'trimix-stick', label: 'Nitrox stick trimix' },
+      { id: 'trimix-stick-double', label: 'Double stick trimix' },
+      { id: 'trimix-masse', label: 'Trimix by weight' },
+      { id: 'scr-fio2', label: 'SCR rebreather FiO2' },
+      { id: 'scr-metabolique', label: 'SCR O2 use (VO2)' },
+      { id: 'buse-sonique', label: 'Sonic orifice' },
+      { id: 'bailout', label: 'Bailout' },
+      { id: 'convertisseur', label: 'Converter' },
+      { id: 'planif', label: 'Dive planner' },
+      { id: 'consommation', label: 'Air consumption' },
+      { id: 'lestage', label: 'Weighting' },
+      { id: 'courants', label: 'Tidal currents' },
+      { id: 'bilan-thermique', label: 'Heat balance' },
+      { id: 'plongee-altitude', label: 'Altitude diving' },
+      { id: 'gas-blender', label: 'Gas blender' },
+      { id: 'compresseur', label: 'Compressor' },
+      { id: 'saturation-azote', label: 'N₂ saturation' },
     ],
-    nitroxGroup: 'Nitrox',
-    groups: { nitrox: 'Nitrox', trimix: 'Trimix', recycleur: 'Rebreather', conditions: 'Plan', gonflage: 'Filling' },
-    bookDive: 'Book a dive',
-    soonBadge: 'Coming soon',
-    onAster: 'on Aster by Orque',
   },
-  footer: {
-    tagline:
-      'Free tools for scuba divers. Book your dives on Aster by Orque.',
-    sections: {
-      company: {
-        title: 'Company',
-        links: [
-          { label: 'About' },
-          { label: 'Contact' },
-          { label: 'Media' },
-          { label: 'Become a partner centre' },
-          { label: 'Why Aster' },
-        ],
-      },
-      support: {
-        title: 'Support',
-        links: [
-          { label: 'Diver FAQ' },
-          { label: 'Centre FAQ' },
-          { label: 'Contact us' },
-        ],
-      },
-      platform: {
-        title: 'Platform',
-        links: [
-          { label: 'Experiences' },
-          { label: 'Dive centres' },
-          { label: 'Plan a trip' },
-          { label: 'Blog' },
-        ],
-      },
-    },
-    copyright: '{year} Orque \u2014 Information provided is indicative only.',
-    poweredBy: 'Powered by',
-    socials: {
-      facebook: 'Facebook',
-      instagram: 'Instagram',
-      podcast: 'Narcose Podcast',
-    },
-  },
+  site,
 }
 
 export default dict

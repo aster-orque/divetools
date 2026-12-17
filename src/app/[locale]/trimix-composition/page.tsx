@@ -22,7 +22,7 @@ export default async function TrimixCompositionPage({ params }: { params: Promis
   const dict = await getDictionary(locale as Locale)
   const t = dict.trimix
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="trimix-composition" icon="Tx">
+    <ToolPage t={t} dict={dict} locale={locale} slug="trimix-composition">
       <TrimixCompositionCalculator labels={t} />
     </ToolPage>
   )

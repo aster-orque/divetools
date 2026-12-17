@@ -21,14 +21,15 @@ const config: Config = {
         black: '#131418',
       },
       fontFamily: {
-        sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        sans: ['var(--font-poppins)', 'Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-poppins)', 'Poppins', 'system-ui', 'sans-serif'] // Poppins partout, chiffres compris,
       },
+      /* Charte Orque : coins à 23 px, pas d'ombre portée (les cartes se détachent par un trait de 1 px). */
+      borderRadius: { '2xl': '23px', xl: '14px' },
       boxShadow: {
-        'soft': '0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06)',
-        'lifted': '0 4px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)',
-        'float': '0 8px 30px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04)',
-        'nav': '0 1px 3px rgba(0,0,0,0.04)',
+        soft: '0 0 #0000',
+        lifted: '0 0 #0000',
+        float: '0 0 #0000',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s cubic-bezier(0.22,1,0.36,1)',

@@ -22,7 +22,7 @@ export default async function BailoutPage({ params }: { params: Promise<{ locale
   const dict = await getDictionary(locale as Locale)
   const t = dict.bailout
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="bailout" icon="🛟">
+    <ToolPage t={t} dict={dict} locale={locale} slug="bailout">
       <BailoutCalculator labels={t} />
     </ToolPage>
   )

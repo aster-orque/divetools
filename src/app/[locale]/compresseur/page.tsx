@@ -22,7 +22,7 @@ export default async function CompresseurPage({ params }: { params: Promise<{ lo
   const dict = await getDictionary(locale as Locale)
   const t = dict.compresseur
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="compresseur" icon="⚙️">
+    <ToolPage t={t} dict={dict} locale={locale} slug="compresseur">
       <CompressorCalculator labels={t} />
     </ToolPage>
   )

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import NitroxCalculator from '@/components/NitroxCalculator'
 import DisclaimerModal from '@/components/DisclaimerModal'
+import { ToolHeader, ToolOutro } from '@/components/ToolFrame'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates, socialMeta } from '@/i18n/config'
 
@@ -101,37 +102,18 @@ export default async function NitroxPage({
 
       <DisclaimerModal labels={dict.disclaimer} />
       <div className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
-        {/* ── Breadcrumb + header ──────────────────────────────────── */}
-        <div className="mb-10">
-          <div className="mb-3 flex items-center gap-2 text-sm text-gray-400">
-            <a href={`/${locale}`} className="transition-colors hover:text-primary">
-              {dict.nitrox.breadcrumbHome}
-            </a>
-            <span className="text-gray-300">/</span>
-            <span className="text-gray-700">{dict.nitrox.breadcrumbCurrent}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <Image
-              src="/Nx.png"
-              alt="Nitrox"
-              width={44}
-              height={44}
-              className="rounded-xl"
-            />
-            <h1 className="text-3xl font-extrabold tracking-tight text-black md:text-4xl">
-              {dict.nitrox.title}
-            </h1>
-          </div>
-          <p className="mt-3 text-base leading-relaxed text-gray-500">
-            {dict.nitrox.subtitle}
-          </p>
-        </div>
+        <ToolHeader id="nitrox" dict={dict} locale={locale} title={dict.nitrox.title} subtitle={dict.nitrox.subtitle} />
 
         {/* ── Calculator ──────────────────────────────────────────── */}
         <NitroxCalculator labels={dict.nitrox} />
 
         {/* ── SEO content ─────────────────────────────────────────── */}
-        <div className="mt-16 space-y-10 border-t border-gray-200 pt-12">
+        <details className="group mt-12 border-t border-gray-200 pt-8">
+          <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-black shadow-soft transition-all duration-200 ease-out-expo marker:hidden hover:border-primary hover:text-primary [&::-webkit-details-marker]:hidden">
+            {dict.site.tool.learn.nitrox}
+            <span aria-hidden className="transition-transform duration-200 group-open:rotate-180">⌄</span>
+          </summary>
+          <div className="mt-10 animate-fade-in space-y-10">
           {dict.nitrox.seo.map((section) => (
             <section key={section.title}>
               <h2 className="mb-3 text-lg font-semibold text-black">
@@ -142,7 +124,8 @@ export default async function NitroxPage({
               </p>
             </section>
           ))}
-        </div>
+          </div>
+        </details>
 
         {/* ── Nitrox experiences on Aster ──────────────────────────── */}
         {embedUrl && (
@@ -174,6 +157,7 @@ export default async function NitroxPage({
           </section>
         )}
       </div>
+      <ToolOutro id="nitrox" dict={dict} locale={locale} />
     </>
   )
 }

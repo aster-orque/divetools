@@ -22,7 +22,7 @@ export default async function DivePlanPage({ params }: { params: Promise<{ local
   const dict = await getDictionary(locale as Locale)
   const t = dict.planif
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="planif" icon="🗒️">
+    <ToolPage t={t} dict={dict} locale={locale} slug="planif">
       <DivePlanCalculator labels={t} />
     </ToolPage>
   )

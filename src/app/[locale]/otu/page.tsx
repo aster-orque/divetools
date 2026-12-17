@@ -22,7 +22,7 @@ export default async function OtuPage({ params }: { params: Promise<{ locale: st
   const dict = await getDictionary(locale as Locale)
   const t = dict.otu
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="otu" icon="🫁">
+    <ToolPage t={t} dict={dict} locale={locale} slug="otu">
       <OtuCalculator labels={t} locale={locale} />
     </ToolPage>
   )

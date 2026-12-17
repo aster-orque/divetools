@@ -109,3 +109,68 @@ input[type='number']::-webkit-outer-spin-button {
 .hover-lift:hover {
   transform: translateY(-2px);
 }
+
+/* ───── Titres de l'habillage (charte : Poppins 800, deux lignes maximum) ───── */
+@layer components {
+  .h1 {
+    @apply font-extrabold text-black;
+    font-size: clamp(1.9rem, 0.7rem + 5.4vw, 3.9rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  /* Deux colonnes : le titre tient sur deux lignes dans la sienne */
+  @media (min-width: 1024px) { .h1 { font-size: clamp(2.6rem, 4.05vw, 3.4rem); } }
+  .h1-page {
+    @apply font-extrabold text-black;
+    font-size: clamp(1.75rem, 0.9rem + 3.7vw, 3.35rem);
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+  }
+  .h2 {
+    @apply font-extrabold text-black;
+    font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* ───── Étapes numérotées : un trait relie les pastilles (vertical au téléphone, horizontal sur ordinateur) ───── */
+.path-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: 0;
+  width: 2px;
+  background: #bae6fd;
+}
+@media (min-width: 1024px) {
+  .path-step:not(:last-child)::before {
+    left: 44px;
+    right: 0;
+    top: 21px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+/* ───── Mouvements qui répondent à un geste ───── */
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes stepIn {
+  from { opacity: 0; transform: translateX(-10px); }
+}
+.animate-menu { animation: menuIn 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+[role='tabpanel']:not([hidden]) .path-step { animation: stepIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms) backwards; }
+.search-dialog::backdrop { background: rgba(19, 20, 24, 0.45); }
+.search-dialog[open] { animation: menuIn 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Charte : pas d'ombre portée sous les boutons des calculateurs (les anneaux de focus restent) */
+[class*="shadow-[0_2px_"] { box-shadow: none; }

@@ -22,7 +22,7 @@ export default async function BestMixPage({ params }: { params: Promise<{ locale
   const dict = await getDictionary(locale as Locale)
   const t = dict.bestMix
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="best-mix" icon="%">
+    <ToolPage t={t} dict={dict} locale={locale} slug="best-mix">
       <BestMixCalculator labels={t} />
     </ToolPage>
   )

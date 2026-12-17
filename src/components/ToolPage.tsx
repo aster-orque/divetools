@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import DisclaimerModal from '@/components/DisclaimerModal'
+import { ToolHeader, ToolOutro } from '@/components/ToolFrame'
 import { BASE_URL } from '@/i18n/config'
+import type { ToolId } from '@/lib/tools'
 import type fr from '@/i18n/dictionaries/fr'
 
 type Dict = typeof fr
@@ -65,8 +67,8 @@ export function withToolLinks(text: string, locale: string, names: Dict['toolLin
   })
 }
 
-export default function ToolPage({ t, dict, locale, slug, icon, children, width = 'max-w-6xl' }: {
-  t: ToolPageText; dict: Dict; locale: string; slug: string; icon: string; children: ReactNode; width?: string
+export default function ToolPage({ t, dict, locale, slug, children, width = 'max-w-6xl' }: {
+  t: ToolPageText; dict: Dict; locale: string; slug: ToolId; children: ReactNode; width?: string
 }) {
   const url = `${BASE_URL}/${locale}/${slug}`
   const jsonLd = [
@@ -106,20 +108,7 @@ export default function ToolPage({ t, dict, locale, slug, icon, children, width 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <DisclaimerModal labels={dict.disclaimer} />
       <div className={`mx-auto ${width} px-4 py-6 md:px-6 md:py-14`}>
-        <div className="mb-5 md:mb-10">
-          <div className="mb-2 flex items-center gap-2 text-sm text-gray-400 md:mb-3">
-            <a href={`/${locale}`} className="transition-colors hover:text-primary">{t.breadcrumbHome}</a>
-            <span className="text-gray-300">/</span>
-            <span className="text-gray-700">{t.breadcrumbCurrent}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-base font-semibold text-primary md:h-11 md:w-11">
-              {icon}
-            </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-black md:text-4xl">{t.title}</h1>
-          </div>
-          <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-gray-500 md:mt-3 md:text-base">{t.subtitle}</p>
-        </div>
+        <ToolHeader id={slug} dict={dict} locale={locale} title={t.title} subtitle={t.subtitle} />
 
         {children}
 
@@ -149,6 +138,7 @@ export default function ToolPage({ t, dict, locale, slug, icon, children, width 
           </div>
         </details>
       </div>
+      <ToolOutro id={slug} dict={dict} locale={locale} />
     </>
   )
 }

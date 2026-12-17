@@ -22,7 +22,7 @@ export default async function ModPage({ params }: { params: Promise<{ locale: st
   const dict = await getDictionary(locale as Locale)
   const t = dict.mod
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="mod" icon="↧">
+    <ToolPage t={t} dict={dict} locale={locale} slug="mod">
       <ModCalculator labels={t} />
     </ToolPage>
   )

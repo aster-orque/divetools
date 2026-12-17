@@ -22,7 +22,7 @@ export default async function LestagePage({ params }: { params: Promise<{ locale
   const dict = await getDictionary(locale as Locale)
   const t = dict.lestage
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="lestage" icon="⚖">
+    <ToolPage t={t} dict={dict} locale={locale} slug="lestage">
       <WeightCalculator labels={t} />
     </ToolPage>
   )

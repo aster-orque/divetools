@@ -22,7 +22,7 @@ export default async function PpO2Page({ params }: { params: Promise<{ locale: s
   const dict = await getDictionary(locale as Locale)
   const t = dict.ppo2
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="ppo2" icon="O₂">
+    <ToolPage t={t} dict={dict} locale={locale} slug="ppo2">
       <PpO2Calculator labels={t} />
     </ToolPage>
   )

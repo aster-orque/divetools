@@ -22,7 +22,7 @@ export default async function CourantsPage({ params }: { params: Promise<{ local
   const dict = await getDictionary(locale as Locale)
   const t = dict.courants
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="courants" icon="🌊">
+    <ToolPage t={t} dict={dict} locale={locale} slug="courants">
       <CurrentsCalculator labels={t} />
     </ToolPage>
   )

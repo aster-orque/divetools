@@ -22,7 +22,7 @@ export default async function SonicNozzlePage({ params }: { params: Promise<{ lo
   const dict = await getDictionary(locale as Locale)
   const t = dict.buse
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="buse-sonique" icon="◎">
+    <ToolPage t={t} dict={dict} locale={locale} slug="buse-sonique">
       <SonicNozzleCalculator labels={t} />
     </ToolPage>
   )

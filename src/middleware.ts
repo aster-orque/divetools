@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { DEFAULT_LOCALE, isValidLocale } from './i18n/config'
+import { TOOL_IDS } from './lib/tools'
 
-const KNOWN_PAGES = ['nitrox', 'convertisseur', 'consommation', 'decompression', 'flottabilite', 'volumes', 'devis', 'gas-blender', 'etiquette-nitrox', 'saturation-azote', 'mod', 'ppo2', 'ead', 'best-mix', 'lestage', 'cns', 'cns-intervalle', 'cns-reduction', 'otu', 'plongee-altitude', 'end', 'trimix-composition', 'courants', 'bilan-thermique', 'compresseur', 'planif', 'trimix-pp', 'trimix-stick', 'trimix-stick-double', 'trimix-masse', 'scr-fio2', 'scr-metabolique', 'buse-sonique', 'bailout']
+/** Pages qui existent : /mod → 301 vers /fr/mod. Les outils viennent du registre. */
+const KNOWN_PAGES: string[] = [...TOOL_IDS, 'a-propos']
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl

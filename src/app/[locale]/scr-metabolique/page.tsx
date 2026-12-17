@@ -22,7 +22,7 @@ export default async function ScrMetabolicPage({ params }: { params: Promise<{ l
   const dict = await getDictionary(locale as Locale)
   const t = dict.scrmeta
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="scr-metabolique" icon="VO₂">
+    <ToolPage t={t} dict={dict} locale={locale} slug="scr-metabolique">
       <ScrMetabolicCalculator labels={t} />
     </ToolPage>
   )

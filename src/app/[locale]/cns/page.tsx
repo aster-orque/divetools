@@ -22,7 +22,7 @@ export default async function CNSPage({ params }: { params: Promise<{ locale: st
   const dict = await getDictionary(locale as Locale)
   const t = dict.cns
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="cns" icon="O₂">
+    <ToolPage t={t} dict={dict} locale={locale} slug="cns">
       <CnsCalculator labels={t} locale={locale} />
     </ToolPage>
   )

@@ -22,7 +22,7 @@ export default async function BilanThermiquePage({ params }: { params: Promise<{
   const dict = await getDictionary(locale as Locale)
   const t = dict.thermique
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="bilan-thermique" icon="🌡️">
+    <ToolPage t={t} dict={dict} locale={locale} slug="bilan-thermique">
       <ThermalBalanceCalculator labels={t} />
     </ToolPage>
   )

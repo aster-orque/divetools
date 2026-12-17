@@ -1,12 +1,14 @@
+import site from './site.fr'
+
 const dict = {
   metadata: {
     home: {
       title: 'Orque Tools — Calculateurs gratuits pour plongeurs',
       description:
-        'Calculateurs gratuits pour plongeurs sous-marins : Nitrox (MOD, EAD, CNS), décompression, flottabilité. Précis, gratuits, sans inscription.',
+        '30 calculateurs de plongée gratuits : nitrox, MOD, consommation, lestage, CNS, trimix et recycleur. Formules expliquées, sans inscription.',
       ogTitle: 'Orque Tools — Calculateurs gratuits pour plongeurs',
       ogDescription:
-        'Calculateurs gratuits pour plongeurs sous-marins : Nitrox, décompression, flottabilité et plus.',
+        '30 calculateurs de plongée gratuits : nitrox, MOD, consommation, lestage, CNS, trimix et recycleur. Formules expliquées, sans inscription.',
     },
     convertisseur: {
       title: 'Convertisseur bar psi et profondeur plongée',
@@ -388,16 +390,6 @@ const dict = {
     },
   },
   home: {
-    badge: 'Gratuit \u00b7 Sans inscription',
-    heroTitle: 'Les outils du plongeur',
-    heroSubtitle:
-      'Calculs Nitrox, planification déco, flottabilité — tout ce dont tu as besoin sur le bateau ou en salle de gonflage.',
-    heroCta: 'Essayer le calculateur Nitrox',
-    allTools: 'Tous les outils',
-    available: 'disponibles',
-    coming: 'à venir',
-    openTool: "Ouvrir l'outil",
-    soon: 'Bientôt',
     tools: [
       {
         id: 'nitrox',
@@ -639,41 +631,14 @@ const dict = {
           "Lance une plongée et regarde l'azote entrer dans ton corps au fond, puis en sortir à la remontée. Modèle Bühlmann.",
         keywords: ['azote', 'désaturation', 'Bühlmann', '12 m'],
       },
-      {
-        id: 'decompression',
-        tag: 'Décompression',
-        title: 'Planner de décompression',
-        description: 'Paliers, temps de remontée, profil de plongée optimisé.',
-        keywords: ['paliers déco', 'GF', 'Bühlmann'],
-      },
-      {
-        id: 'volumes',
-        tag: 'Volumes & Pression',
-        title: 'Convertisseur volumes & pressions',
-        description:
-          'Bar, PSI, litres, cu.ft — toutes les conversions plongée.',
-        keywords: ['bar', 'psi', 'volume bouteille'],
-      },
-      {
-        id: 'devis',
-        tag: 'Devis',
-        title: 'Générateur de devis',
-        description:
-          'Créez et envoyez des devis pros en quelques secondes. Idéal en salon ou en centre pour établir un devis live avec les infos de votre structure.',
-        keywords: ['devis', 'salon plongée', 'centre', 'facturation'],
-      },
     ],
-    asterSubtitle: 'Réservez vos plongées sur',
-    asterDescription:
-      'La marketplace des expériences de plongée. Trouvez et réservez les meilleures sorties avec des centres certifiés partout dans le monde.',
-    asterCta: 'Découvrir Aster',
   },
   nitrox: {
     breadcrumbHome: 'Outils',
     breadcrumbCurrent: 'Nitrox',
     title: 'Calculateur Nitrox',
     subtitle:
-      'MOD, EAD, meilleur mélange et toxicité O\u2082 — calculs en temps réel pour planifier vos plongées nitrox en toute sécurité.',
+      'MOD, EAD, meilleur mélange et toxicité O\u2082 : règle ton gaz et ta profondeur, les résultats suivent.',
     tabs: {
       calc: 'Calculateur',
       bestmix: 'Meilleur mélange',
@@ -6539,87 +6504,42 @@ const dict = {
     accept: "J'ai compris",
     sessionNote: "Ce message s'affiche une fois par session.",
   },
+  /** Nom court de chaque outil (menu, recherche, suites). */
   nav: {
     links: [
-      { id: 'nitrox', label: 'Calculateur nitrox', live: true, group: 'nitrox' },
-      { id: 'mod', label: 'MOD', live: true, group: 'nitrox' },
-      { id: 'ppo2', label: 'PpO2', live: true, group: 'nitrox' },
-      { id: 'ead', label: 'EAD', live: true, group: 'nitrox' },
-      { id: 'best-mix', label: 'Best mix', live: true, group: 'nitrox' },
-      { id: 'cns', label: '% CNS', live: true, group: 'nitrox' },
-      { id: 'cns-intervalle', label: 'Intervalle CNS', live: true, group: 'nitrox' },
-      { id: 'cns-reduction', label: 'Réduction CNS', live: true, group: 'nitrox' },
-      { id: 'otu', label: 'OTU', live: true, group: 'nitrox' },
-      { id: 'etiquette-nitrox', label: 'Étiquette nitrox', live: true, group: 'nitrox' },
-      { id: 'end', label: 'END', live: true, group: 'trimix' },
-      { id: 'trimix-composition', label: 'Composition trimix', live: true, group: 'trimix' },
-      { id: 'trimix-pp', label: 'Pressions partielles', live: true, group: 'trimix' },
-      { id: 'trimix-stick', label: 'Trimix au stick', live: true, group: 'trimix' },
-      { id: 'trimix-stick-double', label: 'Trimix double stick', live: true, group: 'trimix' },
-      { id: 'trimix-masse', label: 'Trimix à la balance', live: true, group: 'trimix' },
-      { id: 'scr-fio2', label: 'FiO2 recycleur SCR', live: true, group: 'recycleur' },
-      { id: 'scr-metabolique', label: 'Conso O2 (VO2) SCR', live: true, group: 'recycleur' },
-      { id: 'buse-sonique', label: 'Buse sonique', live: true, group: 'recycleur' },
-      { id: 'bailout', label: 'Bailout', live: true, group: 'recycleur' },
-      { id: 'convertisseur', label: 'Convertisseur', live: true },
-      { id: 'planif', label: 'Planification', live: true, group: 'conditions' },
-      { id: 'consommation', label: 'Consommation', live: true, group: 'conditions' },
-      { id: 'lestage', label: 'Lestage', live: true, group: 'conditions' },
-      { id: 'courants', label: 'Courants de marée', live: true, group: 'conditions' },
-      { id: 'bilan-thermique', label: 'Bilan thermique', live: true, group: 'conditions' },
-      { id: 'plongee-altitude', label: 'Plongée en altitude', live: true, group: 'conditions' },
-      { id: 'gas-blender', label: 'Gas blender', live: true, group: 'gonflage' },
-      { id: 'compresseur', label: 'Compresseur', live: true, group: 'gonflage' },
-      { id: 'saturation-azote', label: 'Saturation azote', live: true },
-      { id: 'decompression', label: 'Décompression', live: false },
-      { id: 'devis', label: 'Devis', live: false },
+      { id: 'nitrox', label: 'Calculateur nitrox' },
+      { id: 'mod', label: 'MOD' },
+      { id: 'ppo2', label: 'PpO2' },
+      { id: 'ead', label: 'EAD' },
+      { id: 'best-mix', label: 'Best mix' },
+      { id: 'cns', label: '% CNS' },
+      { id: 'cns-intervalle', label: 'Intervalle CNS' },
+      { id: 'cns-reduction', label: 'Réduction CNS' },
+      { id: 'otu', label: 'OTU' },
+      { id: 'etiquette-nitrox', label: 'Étiquette nitrox' },
+      { id: 'end', label: 'END' },
+      { id: 'trimix-composition', label: 'Composition trimix' },
+      { id: 'trimix-pp', label: 'Pressions partielles' },
+      { id: 'trimix-stick', label: 'Trimix au stick' },
+      { id: 'trimix-stick-double', label: 'Trimix double stick' },
+      { id: 'trimix-masse', label: 'Trimix à la balance' },
+      { id: 'scr-fio2', label: 'FiO2 recycleur SCR' },
+      { id: 'scr-metabolique', label: 'Conso O2 (VO2) SCR' },
+      { id: 'buse-sonique', label: 'Buse sonique' },
+      { id: 'bailout', label: 'Bailout' },
+      { id: 'convertisseur', label: 'Convertisseur' },
+      { id: 'planif', label: 'Planification' },
+      { id: 'consommation', label: 'Consommation' },
+      { id: 'lestage', label: 'Lestage' },
+      { id: 'courants', label: 'Courants de marée' },
+      { id: 'bilan-thermique', label: 'Bilan thermique' },
+      { id: 'plongee-altitude', label: 'Plongée en altitude' },
+      { id: 'gas-blender', label: 'Gas blender' },
+      { id: 'compresseur', label: 'Compresseur' },
+      { id: 'saturation-azote', label: 'Saturation azote' },
     ],
-    nitroxGroup: 'Nitrox',
-    groups: { nitrox: 'Nitrox', trimix: 'Trimix', recycleur: 'Recycleur', conditions: 'Préparer', gonflage: 'Gonflage' },
-    bookDive: 'Réserver une plongée',
-    soonBadge: 'Bientôt',
-    onAster: 'sur Aster by Orque',
   },
-  footer: {
-    tagline:
-      'Outils gratuits pour plongeurs sous-marins. Réservez vos plongées sur Aster by Orque.',
-    sections: {
-      company: {
-        title: 'Entreprise',
-        links: [
-          { label: 'À propos' },
-          { label: 'Contact' },
-          { label: 'Médias' },
-          { label: 'Devenir centre partenaire' },
-          { label: 'Pourquoi Aster' },
-        ],
-      },
-      support: {
-        title: 'Support',
-        links: [
-          { label: 'FAQ Plongeurs' },
-          { label: 'FAQ Centres' },
-          { label: 'Nous contacter' },
-        ],
-      },
-      platform: {
-        title: 'Plateforme',
-        links: [
-          { label: 'Expériences' },
-          { label: 'Centres de plongée' },
-          { label: 'Organiser un voyage' },
-          { label: 'Blog' },
-        ],
-      },
-    },
-    copyright: '{year} Orque — Les informations fournies sont indicatives.',
-    poweredBy: 'Propulsé par',
-    socials: {
-      facebook: 'Facebook',
-      instagram: 'Instagram',
-      podcast: 'Podcast Narcose',
-    },
-  },
+  site,
 }
 
 export default dict

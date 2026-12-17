@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import GasBlender from '@/components/GasBlender'
 import DisclaimerModal from '@/components/DisclaimerModal'
+import { ToolHeader, ToolOutro } from '@/components/ToolFrame'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates, socialMeta } from '@/i18n/config'
 
@@ -111,27 +112,7 @@ export default async function GasBlenderPage({
       <DisclaimerModal labels={dict.disclaimer} />
       {/* max-w-6xl : l'outil passe sur deux colonnes en desktop (saisies / résultats). */}
       <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-14">
-        {/* ── Breadcrumb + header ──────────────────────────────────── */}
-        <div className="mb-5 md:mb-10">
-          <div className="mb-2 flex items-center gap-2 text-sm text-gray-400 md:mb-3">
-            <a href={`/${locale}`} className="transition-colors hover:text-primary">
-              {dict.gasBlender.breadcrumbHome}
-            </a>
-            <span className="text-gray-300">/</span>
-            <span className="text-gray-700">{dict.gasBlender.breadcrumbCurrent}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-base font-semibold text-primary md:h-11 md:w-11">
-              🧪
-            </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-black md:text-4xl">
-              {dict.gasBlender.title}
-            </h1>
-          </div>
-          <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-gray-500 md:mt-3 md:text-base">
-            {dict.gasBlender.subtitle}
-          </p>
-        </div>
+        <ToolHeader id="gas-blender" dict={dict} locale={locale} title={dict.gasBlender.title} subtitle={dict.gasBlender.subtitle} />
 
         {/* ── Outil ──────────────────────────────────────────────── */}
         <GasBlender labels={dict.gasBlender} />
@@ -191,6 +172,7 @@ export default async function GasBlenderPage({
           </div>
         </details>
       </div>
+      <ToolOutro id="gas-blender" dict={dict} locale={locale} />
     </>
   )
 }

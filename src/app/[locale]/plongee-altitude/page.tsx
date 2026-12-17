@@ -22,7 +22,7 @@ export default async function AltitudePage({ params }: { params: Promise<{ local
   const dict = await getDictionary(locale as Locale)
   const t = dict.altitude
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="plongee-altitude" icon="⛰">
+    <ToolPage t={t} dict={dict} locale={locale} slug="plongee-altitude">
       <AltitudeCalculator labels={t} />
     </ToolPage>
   )

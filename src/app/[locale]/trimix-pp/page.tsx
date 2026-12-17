@@ -22,7 +22,7 @@ export default async function TrimixPpPage({ params }: { params: Promise<{ local
   const dict = await getDictionary(locale as Locale)
   const t = dict.txpp
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="trimix-pp" icon="He">
+    <ToolPage t={t} dict={dict} locale={locale} slug="trimix-pp">
       <TrimixPpCalculator labels={t} />
     </ToolPage>
   )

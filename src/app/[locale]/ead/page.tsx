@@ -22,7 +22,7 @@ export default async function EadPage({ params }: { params: Promise<{ locale: st
   const dict = await getDictionary(locale as Locale)
   const t = dict.ead
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="ead" icon="≈">
+    <ToolPage t={t} dict={dict} locale={locale} slug="ead">
       <EadCalculator labels={t} />
     </ToolPage>
   )

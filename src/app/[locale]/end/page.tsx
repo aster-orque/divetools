@@ -22,7 +22,7 @@ export default async function EndPage({ params }: { params: Promise<{ locale: st
   const dict = await getDictionary(locale as Locale)
   const t = dict.end
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="end" icon="He">
+    <ToolPage t={t} dict={dict} locale={locale} slug="end">
       <EndCalculator labels={t} />
     </ToolPage>
   )

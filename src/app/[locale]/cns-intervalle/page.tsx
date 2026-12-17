@@ -22,7 +22,7 @@ export default async function CnsIntervalPage({ params }: { params: Promise<{ lo
   const dict = await getDictionary(locale as Locale)
   const t = dict.cnsInterval
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="cns-intervalle" icon="⏲">
+    <ToolPage t={t} dict={dict} locale={locale} slug="cns-intervalle">
       <CnsIntervalCalculator labels={t} locale={locale} />
     </ToolPage>
   )

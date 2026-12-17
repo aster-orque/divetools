@@ -22,7 +22,7 @@ export default async function TrimixWeightPage({ params }: { params: Promise<{ l
   const dict = await getDictionary(locale as Locale)
   const t = dict.txmasse
   return (
-    <ToolPage t={t} dict={dict} locale={locale} slug="trimix-masse" icon="kg">
+    <ToolPage t={t} dict={dict} locale={locale} slug="trimix-masse">
       <TrimixWeightCalculator labels={t} />
     </ToolPage>
   )
