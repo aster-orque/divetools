@@ -2,16 +2,15 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Branded } from '@/components/Brand'
-import ToolIcon from '@/components/ToolIcon'
 import ToolSearch from '@/components/ToolSearch'
 import DepthScrubber from '@/components/home/DepthScrubber'
 import Paths from '@/components/home/Paths'
-import Showcase from '@/components/home/Showcase'
+import Explorer from '@/components/home/Explorer'
 import Team from '@/components/Team'
 import { AsterBand } from '@/components/Aster'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { Locale, BASE_URL, getAlternates } from '@/i18n/config'
-import { PROJECT_LINKS } from '@/lib/links'
+import { PROJECT_LINKS, SOCIALS } from '@/lib/links'
 import { mod, modRaw, pMax } from '@/lib/mod/engine'
 import { FAMILIES, PATHS, POPULAR, TOOL_IDS, toolItems } from '@/lib/tools'
 
@@ -25,8 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
 }
 
-const outlineBtn = 'inline-flex min-h-[52px] items-center justify-center rounded-full border-[1.5px] border-primary bg-white px-7 text-base font-bold text-primary-600 transition-colors hover:bg-primary-50'
+const outlineBtn = 'press inline-flex min-h-[52px] items-center justify-center rounded-full border-[1.5px] border-primary bg-white px-7 text-center text-base font-bold text-primary-600 hover:bg-primary-50'
 const wrap = 'mx-auto max-w-[1240px] px-4 sm:px-6'
+const gap = 'pt-20 lg:pt-32'
 
 function Head({ sub, title, text, id }: { sub: string; title: string; text?: string; id?: string }) {
   return (
@@ -38,7 +38,15 @@ function Head({ sub, title, text, id }: { sub: string; title: string; text?: str
   )
 }
 
-const PROJECT_PHOTOS: Record<string, string> = { aster: 's-recif', blog: 'i-tortue', narcose: 'lbx-img', youtube: 's-manta', shop: 'i-clown', instagram: 'i-recif' }
+const social = (name: string) => <svg aria-hidden viewBox="0 0 24 24" className="h-8 w-8" fill="currentColor"><path d={SOCIALS.find((x) => x.name === name)!.path} /></svg>
+const PROJECT_MARKS: Record<string, React.ReactNode> = {
+  aster: <Image src="/photos/logo-aster.png" alt="" width={92} height={36} className="h-auto w-[50px]" />,
+  blog: <span aria-hidden className="text-[15px]"><Branded text="{orque}" /></span>,
+  narcose: <Image src="/photos/narcose-cover.jpg" alt="" width={120} height={120} className="h-full w-full object-cover" />,
+  youtube: social('YouTube'),
+  shop: <svg aria-hidden viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M5 8h14l1 12.500H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500" /></svg>,
+  instagram: social('Instagram'),
+}
 
 const FACT_ICONS = [
   <path key="0" d="M4 12.500 9.500 18 20 6.500" />,
@@ -68,6 +76,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     return { id: p.id, name: txt.name, steps: p.steps.map((id, i) => ({ tool: id, href: tool(id).href, short: tool(id).short, ...txt.steps[i] })) }
   })
 
+  const families = FAMILIES.map((f) => ({ id: f.id, name: t.families[f.id].name, text: t.families[f.id].text, tools: f.tools.map((id) => ({ id, href: tool(id).href, short: tool(id).short, question: t.catalog.questions[id] })) }))
+
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Orque Tools', url: `${BASE_URL}/${locale}`, description: dict.metadata.home.ogDescription, inLanguage: locale },
     {
@@ -86,136 +96,105 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* ── Ouverture : la recherche, et la photo qui sert d'échelle de profondeur ── */}
-      <section className={`${wrap} grid items-center gap-10 pb-12 pt-8 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-12 lg:pb-16 lg:pt-10`}>
-        <div>
-          <h1 className="h1">{t.hero.title.map((l) => <span key={l} className="block">{l}</span>)}</h1>
-          <p className="mt-5 max-w-[520px] text-[17px] font-medium leading-relaxed text-gray-600 sm:text-lg">{num(t.hero.lead)}</p>
-          <div className="mt-7 max-w-[520px]"><ToolSearch tools={tools} labels={t.search} /></div>
-          <p className="mt-6 text-sm font-bold text-gray-700">{t.hero.popular}</p>
-          <ul className="mt-2.5 flex max-w-[540px] flex-wrap gap-2">
-            {POPULAR.map((id) => (
-              <li key={id}>
-                <Link href={tool(id).href} className="inline-flex h-11 items-center gap-2 rounded-full border border-gray-300 px-4 text-sm font-bold text-black transition-colors hover:border-primary hover:text-primary">
-                  <ToolIcon id={id} className="h-5 w-5 text-primary" />{tool(id).short}
-                </Link>
+      {/* ── Ouverture : une photo, un titre, une recherche ── */}
+      <section className="relative flow-root">
+        <div className="absolute inset-0 overflow-hidden bg-primary-700">
+          <Image src="/photos/hero.jpg" alt={t.hero.coverAlt} width={2146} height={1533} priority sizes="(max-width: 1279px) 1280px, 100vw" className="h-[900px] w-full max-w-none object-cover object-[41%_0] xl:h-auto" />
+        </div>
+        <div className={`${wrap} relative flex min-h-[640px] flex-col items-center pt-12 text-center sm:pt-16 lg:min-h-[max(660px,51vw)] lg:pt-[4.4vw]`}>
+          <h1 className="h1-hero">{t.hero.title.map((l, i) => <span key={l} className="hero-in block" style={{ '--i': i } as React.CSSProperties}>{l}</span>)}</h1>
+          <p className="hero-in mt-4 max-w-[560px] lg:mt-6 text-base font-semibold leading-relaxed text-white sm:text-xl" style={{ '--i': 2 } as React.CSSProperties}>{num(t.hero.lead)}</p>
+          <div className="hero-in relative z-20 mt-6 w-full max-w-[640px] sm:mt-7" style={{ '--i': 3 } as React.CSSProperties}><ToolSearch tools={tools} labels={{ ...t.search, popular: t.hero.popular }} suggest={POPULAR} /></div>
+        </div>
+        <div className={`${wrap} relative -mb-16 lg:-mb-10`}>
+          <ul className="grid grid-cols-2 overflow-hidden rounded-2xl border border-gray-200 bg-white lg:grid-cols-4">
+            {t.facts.map((f, i) => (
+              <li key={f.title} className="-mb-px -mr-px flex flex-col gap-2 border-b border-r border-gray-200 p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-5">
+                <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">{FACT_ICONS[i]}</svg>
+                <span><span className="block text-[15px] font-extrabold leading-snug text-black">{f.title}</span><span className="mt-0.5 block text-[13px] font-medium leading-snug text-gray-600">{num(f.text)}</span></span>
               </li>
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* ── Trouver son outil ── */}
+      <section id="outils" aria-labelledby="t-outils" className={`${wrap} relative scroll-mt-20 pt-28 sm:pt-32 lg:pt-36`}>
+        {FAMILIES.map((f) => <span key={f.id} id={f.id} className="absolute top-12 scroll-mt-16" />)}
+        <Head id="t-outils" sub={t.catalog.sub} title={t.catalog.title} text={num(t.catalog.text)} />
+        <div className="mt-7"><Explorer families={families} label={t.catalog.tabs} /></div>
+      </section>
+
+      {/* ── Essayer : la photo qui sert d'échelle de profondeur ── */}
+      <section aria-labelledby="t-descente" className={`${wrap} ${gap}`}>
         <DepthScrubber locale={locale} labels={t.scrubber} photoAlt={t.hero.photoAlt} names={{ convertisseur: tool('convertisseur').short, ppo2: tool('ppo2').short, consommation: tool('consommation').short }} />
       </section>
 
-      <section className={wrap}>
-        <ul className="grid gap-x-8 gap-y-5 border-y border-gray-200 py-7 min-[430px]:grid-cols-2 lg:grid-cols-4">
-          {t.facts.map((f, i) => (
-            <li key={f.title} className="flex items-start gap-3">
-              <svg aria-hidden viewBox="0 0 24 24" className="mt-0.5 h-6 w-6 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">{FACT_ICONS[i]}</svg>
-              <span><span className="block text-base font-extrabold text-black">{f.title}</span><span className="block text-sm font-medium leading-snug text-gray-600">{num(f.text)}</span></span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* ── Par où commencer ── */}
-      <section id="parcours" aria-labelledby="t-parcours" className={`${wrap} scroll-mt-20 py-16 lg:py-24`}>
-        <Head id="t-parcours" sub={t.paths.sub} title={t.paths.title} text={t.paths.text} />
-        <div className="mt-7"><Paths paths={paths} label={t.paths.tabs} /></div>
+      <section id="parcours" aria-labelledby="t-parcours" className={`${wrap} ${gap} scroll-mt-0`}>
+        <Paths paths={paths} label={t.paths.tabs} sub={t.paths.sub} title={t.paths.title} text={t.paths.text} />
       </section>
 
-      {/* ── Quatre outils avec un vrai résultat ── */}
-      <section aria-labelledby="t-vitrine" className={`${wrap} pb-16 lg:pb-24`}>
-        <Head id="t-vitrine" sub={t.showcase.sub} title={t.showcase.title} text={t.showcase.text} />
-        <div className="mt-8"><Showcase t={t.showcase} tools={tools} locale={locale} /></div>
-      </section>
+      {/* ── Aster : la suite logique, plonger ── */}
+      <section aria-labelledby="t-aster" className={`${wrap} ${gap}`}><AsterBand t={t.aster} locale={locale} /></section>
 
-      {/* ── Les cinq familles ── */}
-      <section id="outils" aria-labelledby="t-outils" className={`${wrap} scroll-mt-20 pb-16 lg:pb-24`}>
-        <Head id="t-outils" sub={t.catalog.sub} title={num(t.catalog.title)} text={t.catalog.text} />
-        <div className="mt-10 space-y-14 lg:mt-12 lg:space-y-20">
-          {FAMILIES.map((f) => (
-            <div key={f.id} id={f.id} className="grid scroll-mt-24 gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
-              <div className="lg:sticky lg:top-28 lg:self-start">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl lg:aspect-[4/3]">
-                  <Image src={`/photos/${f.id}.jpg`} alt="" fill sizes="(max-width: 1024px) 94vw, 390px" className="object-cover" />
-                </div>
-                <h3 className="mt-5 text-2xl font-extrabold leading-tight tracking-tight text-black sm:text-[28px]">{t.families[f.id].name}</h3>
-                <p className="mt-2 text-base font-medium leading-relaxed text-gray-600">{t.families[f.id].text}</p>
-              </div>
-              <ul className="grid content-start sm:grid-cols-2 sm:gap-x-8">
-                {f.tools.map((id) => (
-                  <li key={id} className="border-b border-gray-200">
-                    <Link href={tool(id).href} className="group flex h-full items-center gap-4 py-3 sm:items-start sm:py-5">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-white"><ToolIcon id={id} /></span>
-                      <span>
-                        <span className="block text-[17px] font-extrabold leading-snug text-black transition-colors group-hover:text-primary">{tool(id).title}</span>
-                        <span className="mt-1 hidden text-sm font-medium leading-relaxed text-gray-600 sm:block">{tool(id).description}</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Aster ── */}
-      <section aria-labelledby="t-aster" className={`${wrap} pb-16 lg:pb-24`}><AsterBand t={t.aster} locale={locale} /></section>
-
-      {/* ── Pourquoi t'y fier : un calcul posé, puis les preuves ── */}
-      <section aria-labelledby="t-confiance" className={`${wrap} pb-16 lg:pb-24`}>
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      {/* ── Pourquoi t'y fier : les preuves, et un calcul posé ── */}
+      <section aria-labelledby="t-confiance" className={`${wrap} ${gap}`}>
+        <div className="grid gap-9 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
-            <Head id="t-confiance" sub={t.trust.sub} title={t.trust.title} text={t.trust.text} />
-            <ol className="mt-7 border-t border-gray-200">
+            <Head id="t-confiance" sub={t.trust.sub} title={t.trust.title} />
+            <ul className="mt-7 space-y-6">
+              {t.trust.points.map((p) => (
+                <li key={p.title} className="flex gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary"><svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"><path d="M4 12.500 9.500 18 20 6.500" /></svg></span>
+                  <span>
+                    <span className="block pt-1 text-lg font-extrabold leading-snug text-black">{p.title}</span>
+                    <span className="mt-1 block text-base font-medium leading-relaxed text-gray-600">{p.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8"><Link href={`/${locale}/a-propos#methode`} className={outlineBtn}>{t.trust.cta}</Link></div>
+          </div>
+          <div className="rounded-[28px] border border-gray-200 p-6 sm:p-10">
+            <p className="text-base font-semibold leading-relaxed text-black sm:text-[17px]">{t.trust.text}</p>
+            <ol className="mt-6 space-y-5">
               {t.trust.steps.map((s, i) => {
                 const last = i === t.trust.steps.length - 1
                 return (
-                  <li key={s.text} className="border-b border-gray-200 py-5">
-                    <p className={`font-extrabold leading-none tracking-tight tabular-nums ${last ? 'text-[56px] text-primary' : 'text-[26px] text-black sm:text-[32px]'}`}>
+                  <li key={s.text} className={last ? 'rounded-2xl bg-primary p-6 text-white' : ''}>
+                    <p className={`font-extrabold leading-none tracking-tight tabular-nums ${last ? 'text-[56px]' : 'text-[24px] text-black sm:text-[32px]'}`}>
                       {calc(s.calc)}<span className={`ml-1.5 font-bold tracking-normal ${last ? 'text-2xl' : 'text-base text-gray-600'}`}>{s.unit}</span>
                     </p>
-                    <p className="mt-2 text-[15px] font-medium leading-relaxed text-gray-600">{calc(s.text)}</p>
+                    <p className={`mt-2 text-[15px] font-medium leading-relaxed ${last ? '' : 'text-gray-600'}`}>{calc(s.text)}</p>
                   </li>
                 )
               })}
             </ol>
           </div>
-          <div className="flex flex-col lg:pt-9">
-            <ul className="space-y-7">
-              {t.trust.points.map((p) => (
-                <li key={p.title}>
-                  <p className="text-xl font-extrabold leading-snug text-black">{p.title}</p>
-                  <p className="mt-1.5 text-base font-medium leading-relaxed text-gray-600">{p.text}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mb-10 mt-8"><Link href={`/${locale}/a-propos#methode`} className={outlineBtn}>{t.trust.cta}</Link></div>
-            <div className="rounded-2xl border-2 border-primary p-6 lg:mt-auto">
-              <p className="text-xl font-extrabold leading-snug text-black">{t.trust.warnTitle}</p>
-              <p className="mt-2 text-base font-medium leading-relaxed text-gray-600">{t.trust.warn}</p>
-            </div>
-          </div>
         </div>
       </section>
 
       {/* ── L'équipe ── */}
-      <section aria-labelledby="t-equipe" className={`${wrap} pb-16 lg:pb-24`}>
-        <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2 lg:items-end">
+      <section aria-labelledby="t-equipe" className={`${wrap} ${gap}`}>
+        <div className="blue-panel grid gap-10 p-5 py-9 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-14">
           <div>
             <p className="text-lg font-bold text-primary-600">{t.team.sub}</p>
-            <h2 id="t-equipe" className="h2 mt-1">{t.team.title.map((l) => <span key={l} className="block"><Branded text={l} /></span>)}</h2>
+            <h2 id="t-equipe" className="h2 mt-1 max-sm:!text-[6.4vw]">{t.team.title.map((l) => <span key={l} className="block"><Branded text={l} /></span>)}</h2>
+            {t.team.home.map((x) => <p key={x} className="mt-4 text-base font-medium leading-relaxed text-gray-700 sm:text-[17px]"><Branded text={x} /></p>)}
+            <div className="mt-7"><Link href={`/${locale}/a-propos`} className={outlineBtn}>{t.team.more}</Link></div>
           </div>
-          <p className="text-base font-medium leading-relaxed text-gray-600 sm:text-[17px]"><Branded text={t.team.text} /></p>
+          <Team t={t.team} compact />
         </div>
-        <div className="mt-10"><Team t={t.team} /></div>
-        <div className="mt-10"><Link href={`/${locale}/a-propos`} className={outlineBtn}>{t.team.more}</Link></div>
       </section>
 
       {/* ── FAQ ── */}
-      <section aria-labelledby="t-faq" className={`${wrap} grid gap-8 pb-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12 lg:pb-24`}>
-        <Head id="t-faq" sub={t.faq.sub} title={t.faq.title} />
+      <section aria-labelledby="t-faq" className={`${wrap} ${gap} grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16`}>
+        <div>
+          <Head id="t-faq" sub={t.faq.sub} title={t.faq.title} />
+          <p className="mt-6 text-lg font-extrabold leading-snug text-black">{t.trust.warnTitle}</p>
+          <p className="mt-1.5 text-base font-medium leading-relaxed text-gray-600">{t.trust.warn}</p>
+        </div>
         <div className="border-t border-gray-200">
           {t.faq.items.map((x) => (
             <details key={x.q} className="faq group border-b border-gray-200">
@@ -230,17 +209,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* ── L'écosystème Orque ── */}
-      <section aria-labelledby="t-projets" className={`${wrap} pb-16 lg:pb-24`}>
+      <section aria-labelledby="t-projets" className={`${wrap} ${gap} pb-20 lg:pb-28`}>
         <p className="text-lg font-bold text-primary-600">{t.projects.sub}</p>
         <h2 id="t-projets" className="h2 mt-1"><Branded text={t.projects.title} /></h2>
         <p className="mt-3 max-w-2xl text-base font-medium leading-relaxed text-gray-600 sm:text-[17px]">{t.projects.text}</p>
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10">
+        <ul className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
           {t.projects.items.map((p) => (
             <li key={p.id}>
-              <a href={PROJECT_LINKS[p.id](locale)} className="group block">
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/9]"><Image src={`/photos/${PROJECT_PHOTOS[p.id]}.jpg`} alt="" fill sizes="(max-width: 1024px) 46vw, 390px" className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]" /></span>
-                <span className="mt-3.5 block text-lg font-extrabold leading-snug text-black transition-colors group-hover:text-primary sm:text-xl">{p.title}</span>
-                <span className="mt-0.5 block text-sm font-medium leading-snug text-gray-600 sm:text-[15px]">{p.text}</span>
+              <a href={PROJECT_LINKS[p.id](locale)} className="press flex h-full items-center gap-4 rounded-2xl border border-gray-200 p-4 hover:border-primary sm:p-5">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white text-primary">{PROJECT_MARKS[p.id]}</span>
+                <span>
+                  <span className="block text-lg font-extrabold leading-snug text-black">{p.title}</span>
+                  <span className="mt-0.5 block text-[15px] font-medium leading-snug text-gray-600">{p.text}</span>
+                </span>
               </a>
             </li>
           ))}

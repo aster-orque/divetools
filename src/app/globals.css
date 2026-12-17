@@ -131,28 +131,34 @@ input[type='number']::-webkit-outer-spin-button {
     font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
     line-height: 1.12;
     letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 }
 
-/* ───── Étapes numérotées : un trait relie les pastilles (vertical au téléphone, horizontal sur ordinateur) ───── */
+/* ───── Accueil ───── */
+@layer components {
+  .h1-hero {
+    @apply font-extrabold text-white;
+    font-size: clamp(1.9rem, 0.6rem + 5.9vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  .blue-panel { @apply overflow-hidden rounded-[28px] border border-primary-100; background: linear-gradient(135deg, #f0f9ff 30%, #e0f2fe); }
+}
+
+/* Retour au doigt et à la souris : l'élément s'enfonce à peine */
+.press { transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.press:active { transform: scale(0.98); }
+
+/* Étapes numérotées : un trait relie les pastilles */
 .path-step:not(:last-child)::before {
   content: '';
   position: absolute;
   left: 21px;
-  top: 44px;
-  bottom: 0;
+  top: 42px;
+  bottom: -22px;
   width: 2px;
   background: #bae6fd;
-}
-@media (min-width: 1024px) {
-  .path-step:not(:last-child)::before {
-    left: 44px;
-    right: 0;
-    top: 21px;
-    bottom: auto;
-    width: auto;
-    height: 2px;
-  }
 }
 
 /* ───── Mouvements qui répondent à un geste ───── */
@@ -163,6 +169,11 @@ input[type='number']::-webkit-outer-spin-button {
   from { opacity: 0; transform: translateX(-10px); }
 }
 .animate-menu { animation: menuIn 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes heroIn { from { opacity: 0; transform: translateY(18px); } }
+@keyframes photoIn { from { clip-path: inset(0 100% 0 0 round 28px); } to { clip-path: inset(0 round 28px); } }
+.hero-in { animation: heroIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i) * 70ms) backwards; }
+.panel-photo { animation: photoIn 0.5s cubic-bezier(0.77, 0, 0.175, 1); }
+.panel-card { animation: menuIn 0.28s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i) * 35ms) backwards; }
 [role='tabpanel']:not([hidden]) .path-step { animation: stepIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms) backwards; }
 .search-dialog::backdrop { background: rgba(19, 20, 24, 0.45); }
 .search-dialog[open] { animation: menuIn 0.2s cubic-bezier(0.22, 1, 0.36, 1); }

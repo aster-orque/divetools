@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * La photo de l'accueil sert d'échelle de profondeur : on fait descendre la ligne, la pression, la PpO2
+ * La photo sert d'échelle de profondeur : on fait descendre la ligne, la pression, la PpO2
  * et l'air consommé suivent. Les chiffres viennent des moteurs des outils MOD et PpO2 (aucun calcul propre).
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -22,7 +22,7 @@ const TICKS = [0, 10, 20, 30, 40]
 const y = (d: number) => TOP + (d / MAX_DEPTH) * SPAN
 
 type Labels = {
-  title: string; hint: string; depth: string; gas: string; air: string
+  sub: string; title: string; hint: string; depth: string; gas: string; air: string
   pressure: string; pressureSub: string; ppo2: string; ppo2Sub: string; use: string; useUnit: string; useSub: string
   limit: string; ok: string; okAir: string; over: string; open: string
 }
@@ -37,6 +37,7 @@ export default function DepthScrubber({ locale, labels: t, photoAlt, names }: {
   const photo = useRef<HTMLDivElement>(null)
   const raf = useRef(0)
   const dragging = useRef(false)
+  const touched = useRef(false) // la descente d'ouverture ne reprend pas la main sur un geste
 
   const glide = useCallback((from: number, to: number, ms: number) => {
     cancelAnimationFrame(raf.current)
@@ -50,10 +51,15 @@ export default function DepthScrubber({ locale, labels: t, photoAlt, names }: {
     raf.current = requestAnimationFrame(step)
   }, [])
 
-  /* La seule animation qui part toute seule : la descente de 0 à 18 m à l'ouverture de la page. */
+  /* La descente de 0 à 18 m part une seule fois, quand la photo arrive à l'écran. */
   useEffect(() => {
-    glide(0, START, 1600)
-    return () => cancelAnimationFrame(raf.current)
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      if (!touched.current) glide(0, START, 1600)
+    }, { threshold: 0.4 })
+    io.observe(photo.current!)
+    return () => { io.disconnect(); cancelAnimationFrame(raf.current) }
   }, [glide])
 
   const at = (e: PointerEvent) => {
@@ -65,7 +71,7 @@ export default function DepthScrubber({ locale, labels: t, photoAlt, names }: {
     e.preventDefault()
     e.stopPropagation()
     cancelAnimationFrame(raf.current)
-    dragging.current = true
+    dragging.current = touched.current = true
     e.currentTarget.setPointerCapture(e.pointerId)
     setDepth(at(e))
   }
@@ -75,6 +81,7 @@ export default function DepthScrubber({ locale, labels: t, photoAlt, names }: {
     const by: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 10, PageUp: -10, End: MAX_DEPTH, Home: -MAX_DEPTH }
     if (!(e.key in by)) return
     e.preventDefault()
+    touched.current = true
     cancelAnimationFrame(raf.current)
     setDepth((d) => Math.min(MAX_DEPTH, Math.max(0, d + by[e.key])))
   }
@@ -94,22 +101,22 @@ export default function DepthScrubber({ locale, labels: t, photoAlt, names }: {
   ]
 
   return (
-    <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_208px] sm:gap-7">
-      <div className="flex gap-2">
+    <div className="blue-panel grid gap-8 p-5 pt-8 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-14 lg:p-14">
+      <div className="flex gap-2 lg:order-2">
         {/* Échelle, hors de la photo pour rester lisible */}
         <div aria-hidden className="relative w-7 shrink-0 text-right text-xs font-bold text-gray-600">
           {TICKS.map((d) => <span key={d} className="absolute right-0 -translate-y-1/2" style={{ top: `${y(d)}%` }}>{d}</span>)}
         </div>
         <div
           ref={photo}
-          className="relative h-[380px] min-w-0 flex-1 cursor-ns-resize select-none overflow-hidden rounded-2xl bg-primary-700 sm:h-[min(600px,calc(100svh-200px))] sm:min-h-[460px]"
+          className="relative h-[400px] min-w-0 flex-1 cursor-ns-resize select-none overflow-hidden rounded-[23px] bg-primary-700 sm:h-[560px]"
           onPointerDown={(e) => { if (e.pointerType === 'mouse') down(e) }}
           onPointerMove={move}
           onPointerUp={up}
           onPointerCancel={up}
           onClick={(e) => { if ((e.nativeEvent as unknown as globalThis.PointerEvent).pointerType !== 'mouse') glide(depth, at(e as unknown as PointerEvent), 400) }}
         >
-          <Image src="/photos/maxime-tortue.jpg" alt={photoAlt} fill priority draggable={false} sizes="(max-width: 640px) 90vw, 420px" className="object-cover object-[40%_50%]" />
+          <Image src="/photos/maxime-tortue.jpg" alt={photoAlt} fill draggable={false} sizes="(max-width: 1024px) 88vw, 540px" className="object-cover object-[40%_50%]" />
 
           {limit < MAX_DEPTH && (
             <div className="pointer-events-none absolute inset-x-0 transition-[top] duration-300 ease-out-expo" style={{ top: `${y(limit)}%` }}>
@@ -144,31 +151,34 @@ export default function DepthScrubber({ locale, labels: t, photoAlt, names }: {
         </div>
       </div>
 
-      <div className="flex flex-col">
-        <p className="text-lg font-extrabold leading-tight text-black">{t.title}</p>
-        <p className="mt-1 text-sm font-medium text-gray-600">{t.hint}</p>
+      <div>
+        <p className="text-lg font-bold text-primary-600">{t.sub}</p>
+        <h2 id="t-descente" className="h2 mt-1">{t.title}</h2>
+        <p className="mt-3 max-w-[44ch] text-base font-medium leading-relaxed text-gray-600 sm:text-[17px]">{t.hint}</p>
 
-        <div role="group" aria-label={t.gas} className="mt-4 flex gap-1.5">
+        <div role="group" aria-label={t.gas} className="mt-6 flex gap-2">
           {GASES.map((g) => (
             <button key={g} type="button" aria-pressed={g === o2} onClick={() => setO2(g)}
-              className={`h-11 flex-1 rounded-full border text-sm font-bold transition-colors ${g === o2 ? 'border-primary bg-primary text-white' : 'border-gray-300 bg-white text-black hover:border-primary hover:text-primary'}`}>
+              className={`press h-12 min-w-[84px] rounded-full border px-5 text-[15px] font-bold ${g === o2 ? 'border-primary bg-primary text-white' : 'border-primary-200 bg-white text-black hover:border-primary hover:text-primary'}`}>
               {gasName(g)}
             </button>
           ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-x-3 sm:block">
+        <div className="mt-6 divide-y divide-primary-200 border-y border-primary-200">
           {rows.map((r) => (
-            <Link key={r.slug} href={`/${locale}/${r.slug}`} aria-label={`${r.label} ${r.value} ${r.unit}. ${fill(t.open, { tool: r.name })}`} className="group block border-gray-200 py-3 sm:border-b sm:py-4">
-              <span className="block text-[13px] font-bold text-gray-700 transition-colors group-hover:text-primary sm:text-sm">{r.label}</span>
-              <span className={`mt-0.5 block whitespace-nowrap text-2xl font-extrabold leading-none tracking-tight tabular-nums sm:text-[34px] ${r.warn ? 'text-red-600' : 'text-black'}`}>
-                {r.value}<span className="ml-1 text-xs font-bold tracking-normal text-gray-600 sm:text-sm">{r.unit}</span>
+            <Link key={r.slug} href={`/${locale}/${r.slug}`} aria-label={`${r.label} ${r.value} ${r.unit}. ${fill(t.open, { tool: r.name })}`} className="group flex items-center justify-between gap-4 py-4">
+              <span>
+                <span className="block text-base font-extrabold text-black transition-colors group-hover:text-primary sm:text-lg">{r.label}</span>
+                <span className="block text-sm font-medium leading-snug text-gray-600">{r.sub}</span>
               </span>
-              <span className="mt-1.5 block text-xs font-medium leading-snug text-gray-600">{r.sub}</span>
+              <span className={`shrink-0 whitespace-nowrap text-[34px] font-extrabold leading-none tracking-tight tabular-nums sm:text-[46px] ${r.warn ? 'text-red-600' : 'text-black'}`}>
+                {r.value}<span className="ml-1 text-sm font-bold tracking-normal text-gray-600 sm:text-base">{r.unit}</span>
+              </span>
             </Link>
           ))}
         </div>
-        <p role="status" className={`mt-2 min-h-10 text-sm font-bold leading-snug sm:mt-4 ${over ? 'text-red-600' : 'text-primary-600'}`}>
+        <p role="status" className={`mt-4 min-h-12 text-base font-bold leading-snug ${over ? 'text-red-600' : 'text-primary-600'}`}>
           {over ? fill(t.over, { gas, m: limit }) : o2 === 21 ? t.okAir : fill(t.ok, { gas })}
         </p>
       </div>
